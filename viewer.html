@@ -1,0 +1,1371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Iua1rueqlyI+CiAgPHBhdGggZD0iTTIwIDE0aDMwYTQgNCAwIDAgMSA0IDR2MjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNENkZFNSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii40NSIvPgogIDxyZWN0IHg9IjYiIHk9IjIyIiB3aWR0aD0iNDAiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSJub25lIiBzdHJva2U9IiMzRDZGRTUiIHN0cm9rZS13aWR0aD0iNC4yIi8+CiAgPGNpcmNsZSBjeD0iMTgiIGN5PSIzMyIgcj0iMi40IiBmaWxsPSIjM0Q2RkU1Ii8+CiAgPHBhdGggZD0iTTEyIDQ3bDcuNS05LjUgNS4yIDYgNC4zLTQuOEwzNiA0NyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0Q2RkU1IiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPg==">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFf0lEQVR42u1XXWwUVRT+zr0zsz/d/mwjoZTyazEGfDEYCBRcgWjEEDXRVRMfxAeNUKCBhAcUMjuCARMjAUJEfCAm+iDrq8EYEFaQnwhqCDYklLRAf7bFlra77ezOzz0+bEsK3ZYCGn3w7MMkO3Pv+e53znznG+D/+JeD/qFn7w7+94/KXPQA2kTXx95qDobK3Ps+id2vE2a2eCki74FojccPy3T14lcFczUgXIj7KIU/dBHsCcWXJ6drfkomoQDi8RlgJiQSBCTQBRDfaiMGCZASUBMAQGAiwZAFEJJQwsCyzqpWANOOg5lABRB3bGaaLKwEePjmKFDF/r+TTYbJIgYY2Y52Eck7KlQ2k/N+R5VnIM6sBmTFlS9S1jJvdAlMFrBIAUBsU/8jcPuCUmP2PaK8xqxzUN2TcdemiDE998Nu6hkJKh4/LLtq6taAQSF/4OD3+x7LD9/TRiZfXN+8SA+U7WC2n1RChH0FgJh0XwBw78m8lBpsdA7GNnX/6ubtraf315wBM3WtbtHBxUsn4vHDEhappRs7FmiByDEtWL4c4CgA0NAinsAPAJjABFRowfLlWiBwbOnG6wtAxNmAIcYCrc2dG2cAYKV2GZHKkJNJH1FS2yIk9wiXWWqhCb16vmeT0oh8pkrOpncZpVOez2fSOwGs0Et8Bsux1S3W0Fzhw2gR0ogQ24+ndk9vehjNiW3srGUSl5XnZBwemDEj/ftAZ3VdPRG4aA+4nggLySHl5V1pBLKmycJCQsCy7hQP0xTjZp43j8w/4nxioCurnLwLohB75eFkMp55ekMrgQQXVUKpM7MCQATXFsL6hBRMxlwzblTeim4jgLqj1R82WnBHisioME1hWa+pxfU3hdAKPSc0HreEo04k9aEFFqloX+mcUHn1VqO06oPKno5agNg0WQBMMZM1oLi+395jAjE2pSYL7Za6ave1JfKZ1oNTKqc0gZmsQutwyiJviI2HmZJjA5jfcUGmvpyV41z+kBaMLkv3th8AEcMitXjzzdJnNveuja29FCm8pUx/O4BVU+b7sYbmClkSPi618ByjZPLbS9bf2B432dAc79tgWfl+X6/8CgBiiRNyrHLcNwDftQkmC8sipVg/FCitmp3LtL3vDNxM6aHo1vZbrSdloPS5bFfblUBk8kt166/vSVnLvJgJea8BBRptTEYB0IUQsEjV1TcnQtGpL9t9bV//vG/GTjfnvum79rXSSTUL3FzfN3mFRU42nQpHp22oW9eyLmWRF0NCjGNIdLDSxwVAgNTzTqauoX1lsHyqafd3/eYJ9U7MZO3s59PbVK7/xVxf/w7Z56z+ZX9Nt8O51/MD3U2Bkkn7lmxoXVVoTMB3abgcbIicAIgVRJtial9YOccdadO04QVSEpiZB70yJdj5yHcHHXayb5zdPzsXMyHjcZbJz+gigIsAMP/d8/q5vY92Llxz9RUR0S8Q0cdg/s5MgH7su8asNIAIvltCAHCq43QSybg6eZeOEAAsWXMtSoZsIRGIMOVn+q5usJsJnTlQe2kijbTovcYnYERwZu/0SwUpvl7LFLqsPCcjKTwrtSfaW2jS0SJG5lDDLW1oOxqIVK3IZzqO+KyvD5UEex3HC7s8oMIIF008iEHoJAQbkSwAkJONEGsVSvm7gpGqF/KZ9NGTe6c+O5yj6DRsbEwSACKmLY7dkzIiVStdu6fJsbMuGKxBwEGu+CiFKBTSy4ohH+YTIRAoqYJj99i+oC0A01COcbz+kCFZ0nBjodTC21l5Tynlhcez06N3KtArhDZIQpz3vcy2U3tmnxvptMZ3xWNYMoxBf7GC+B4R9PJc6tOyP+/ec0JhmiweRlZHGtjC0HrQz63btvwBIpHge7jn/1b8BSYivJGnF6huAAAAAElFTkSuQmCC">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>浮窗</title>
+<style>
+  :root{
+    --bg:#0b0d10; --fg:#e9ecf1; --dim:#8b929c; --dim2:#5d646e;
+    --acc:#4da3ff; --panel:rgba(14,16,20,.95); --line:rgba(255,255,255,.09);
+    --topH:44px; --filmH:94px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden}
+  body{
+    background:var(--bg); color:var(--fg);
+    font:14px/1.55 "Microsoft YaHei UI","Segoe UI",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased; user-select:none;
+  }
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  svg{display:block}
+
+  /* ================= 欢迎页 ================= */
+  #welcome{
+    position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:22px;padding:32px;overflow:auto;
+    background:radial-gradient(900px 520px at 50% 20%,#1a2029 0%,#0b0d10 62%);
+  }
+  #welcome.hide{display:none}
+  .w-title{font-size:25px;font-weight:600;letter-spacing:.04em}
+  .w-sub{color:var(--dim);font-size:13px;margin-top:-12px;text-align:center}
+  .w-drop{
+    width:min(660px,92vw);border:1.5px dashed rgba(255,255,255,.16);border-radius:15px;
+    padding:32px 24px;text-align:center;transition:border-color .15s,background .15s;
+  }
+  .w-drop.on{border-color:var(--acc);background:rgba(77,163,255,.07)}
+  .w-drop p{color:var(--dim);font-size:12.5px;margin-top:10px}
+  .w-btn{
+    display:inline-flex;align-items:center;gap:9px;padding:12px 28px;border-radius:10px;
+    background:var(--acc);color:#04121f;font-weight:600;font-size:14.5px;
+    transition:transform .12s,filter .12s;box-shadow:0 8px 26px -10px var(--acc);
+  }
+  .w-btn:hover{filter:brightness(1.09)}
+  .w-btn:active{transform:scale(.985)}
+  .w-keys{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 18px;
+    width:min(660px,92vw);font-size:12px;color:var(--dim);
+  }
+  .w-keys div{display:flex;gap:8px;align-items:center}
+  kbd{
+    display:inline-block;min-width:22px;padding:2px 6px;border-radius:5px;text-align:center;
+    background:rgba(255,255,255,.075);border:1px solid var(--line);
+    font:11.5px/1.55 "Consolas",monospace;color:#cfd5dd;
+  }
+  .w-note{color:var(--dim2);font-size:11.5px;text-align:center}
+
+  /* ================= 主界面 ================= */
+  #app{position:fixed;inset:0;display:none;flex-direction:column}
+  #app.on{display:flex}
+
+  #top{
+    position:relative;z-index:6;display:flex;align-items:center;gap:10px;
+    height:var(--topH);padding:0 11px;flex:0 0 auto;
+    background:var(--panel);border-bottom:1px solid var(--line);
+  }
+  #name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%}
+  #path{color:var(--dim2);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+  #count{color:var(--dim);font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  #zoom{
+    color:var(--dim);font-size:11.5px;font-variant-numeric:tabular-nums;
+    padding:2px 8px;border-radius:5px;background:rgba(255,255,255,.055);white-space:nowrap;
+    min-width:46px;text-align:center;
+  }
+  .tbtn{
+    flex:0 0 auto;width:28px;height:28px;border-radius:6px;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--dim);transition:background .13s,color .13s;
+  }
+  .tbtn:hover{background:rgba(255,255,255,.09);color:var(--fg)}
+  .tbtn.on{color:var(--acc)}
+  #pinDot{
+    display:none;flex:0 0 auto;padding:2px 7px;border-radius:5px;
+    background:rgba(77,163,255,.16);color:var(--acc);font-size:10.5px;
+  }
+  #pinDot.on{display:block}
+
+  #stage{position:relative;flex:1;min-height:0;overflow:hidden;background:radial-gradient(1100px 640px at 50% 44%,#151922 0%,#0b0d10 72%)}
+  #stage.grab{cursor:grab}
+  #stage.grabbing{cursor:grabbing}
+  #img,#vid{
+    position:absolute;left:50%;top:50%;transform-origin:center center;
+    transform:translate(-50%,-50%);display:none;will-change:transform;
+    -webkit-user-drag:none;user-select:none;
+  }
+  #img.on,#vid.on{display:block}
+  #vid{background:#000}
+
+  #hint{
+    position:absolute;left:50%;bottom:16px;transform:translateX(-50%);
+    padding:7px 14px;border-radius:8px;background:rgba(0,0,0,.68);
+    color:var(--dim);font-size:12px;pointer-events:none;
+    opacity:0;transition:opacity .25s;z-index:4;white-space:nowrap;
+  }
+  #hint.on{opacity:1}
+  #hint b{color:var(--fg);font-weight:600}
+
+  #unsup{
+    position:absolute;inset:0;display:none;flex-direction:column;
+    align-items:center;justify-content:center;gap:10px;color:var(--dim);
+    text-align:center;padding:26px;
+  }
+  #unsup.on{display:flex}
+  #unsup .big{font-size:15px;color:var(--fg)}
+  #unsup .sm{font-size:12px;max-width:440px;line-height:1.7}
+
+  /* 视频控制条 */
+  #vctrl{
+    position:absolute;left:0;right:0;bottom:0;z-index:5;padding:22px 13px 9px;display:none;
+    background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,0));
+    opacity:0;transition:opacity .2s;
+  }
+  #vctrl.on{display:block}
+  #vctrl.show{opacity:1}
+  #vbar{position:relative;height:14px;display:flex;align-items:center;cursor:pointer;margin-bottom:4px}
+  #vtrack{position:relative;flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.2)}
+  #vbuf{position:absolute;left:0;top:0;bottom:0;background:rgba(255,255,255,.22);border-radius:2px;width:0}
+  #vfill{position:absolute;left:0;top:0;bottom:0;background:var(--acc);border-radius:2px;width:0}
+  #vknob{
+    position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:#fff;
+    transform:translate(-50%,-50%);left:0;box-shadow:0 1px 5px rgba(0,0,0,.5);opacity:0;transition:opacity .15s;
+  }
+  #vbar:hover #vknob{opacity:1}
+  #vrow{display:flex;align-items:center;gap:10px;font-size:12px;color:#cfd5dd}
+  #vrow .sp{flex:1}
+  #vtime{font-variant-numeric:tabular-nums;color:#aeb5bf;font-size:11.5px;white-space:nowrap}
+  .vbtn{padding:3px 7px;border-radius:5px;font-size:11.5px;color:#cfd5dd;transition:background .13s;white-space:nowrap}
+  .vbtn:hover{background:rgba(255,255,255,.14)}
+  .vbtn.act{color:var(--acc)}
+  #vplay{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+  #vplay:hover{background:rgba(255,255,255,.14)}
+
+  /* 胶片条 */
+  #film{
+    flex:0 0 auto;height:var(--filmH);display:flex;align-items:center;gap:7px;
+    padding:0 11px;overflow-x:auto;overflow-y:hidden;
+    background:var(--panel);border-top:1px solid var(--line);
+    scrollbar-width:thin;transition:opacity .2s;
+  }
+  #film::-webkit-scrollbar{height:6px}
+  #film::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:3px}
+  .cell{
+    position:relative;flex:0 0 auto;width:76px;height:76px;border-radius:6px;overflow:hidden;
+    background:#181c22;border:2px solid transparent;cursor:pointer;
+    transition:border-color .13s,transform .13s;
+  }
+  .cell:hover{transform:translateY(-2px)}
+  .cell.cur{border-color:var(--acc)}
+  .cell img,.cell video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;background:#181c22}
+  .cell .badge{
+    position:absolute;left:3px;bottom:3px;padding:1px 5px;border-radius:4px;
+    background:rgba(0,0,0,.74);color:#dfe4ea;font-size:10px;
+  }
+  .cell .badge.warn{background:rgba(205,118,38,.92);color:#fff}
+  .cell .badge.pending{background:rgba(56,132,255,.92);color:#fff}
+  .cell .no{
+    position:absolute;right:3px;top:2px;font-size:10px;color:rgba(255,255,255,.6);
+    text-shadow:0 1px 3px #000;font-variant-numeric:tabular-nums;
+  }
+
+  body.idle #top,body.idle #film{opacity:0;pointer-events:none}
+  body.idle #stage{cursor:none}
+
+  /* ============ 小窗 / 悬浮模式适配 ============ */
+  @media (max-width:900px){ #path{display:none} #name{max-width:52%} }
+  @media (max-width:760px),(max-height:620px){
+    :root{--topH:36px;--filmH:66px}
+    #name{font-size:12px;max-width:46%}
+    #path{display:none}
+    .cell{width:52px;height:52px}
+    .tbtn{width:25px;height:25px}
+    #zoom{font-size:10.5px;min-width:40px}
+    #count{font-size:10.5px}
+    #film{gap:5px;padding:0 8px}
+    .cell .badge{font-size:9px;padding:0 4px}
+    #hint{font-size:11px;bottom:10px}
+  }
+  @media (max-height:430px){
+    :root{--topH:30px;--filmH:0px}
+    #film{display:none}
+    #top{padding:0 8px;gap:6px}
+    .tbtn{width:22px;height:22px}
+    #vctrl{padding:16px 10px 6px}
+  }
+  @media (max-width:430px){
+    #count{display:none}
+    #zoom{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= 欢迎页 ================= -->
+<div id="welcome">
+  <div class="w-title">浮窗</div>
+  <div class="w-sub">图片和视频在同一个窗口里看，不用来回切应用</div>
+
+  <div class="w-drop" id="wdrop">
+    <button class="w-btn" id="pickBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/></svg>
+      选择现场文件夹
+    </button>
+    <p>也可以把文件夹直接拖进这个窗口</p>
+  </div>
+
+  <div class="w-keys">
+    <div><kbd>←</kbd><kbd>→</kbd><span>上一个 / 下一个</span></div>
+    <div><kbd>滚轮</kbd><span>以光标为中心放大</span></div>
+    <div><kbd>空格</kbd><span>视频播放 / 暂停</span></div>
+    <div><kbd>拖动</kbd><span>放大后平移</span></div>
+    <div><kbd>双击</kbd><span>100% / 适应窗口</span></div>
+    <div><kbd>F</kbd><span>全屏</span></div>
+    <div><kbd>1</kbd><span>适应窗口</span></div>
+    <div><kbd>0</kbd><span>原始比例</span></div>
+    <div><kbd>↑</kbd><kbd>↓</kbd><span>也能切换</span></div>
+    <div><kbd>Home</kbd><kbd>End</kbd><span>第一 / 最后</span></div>
+    <div><kbd>Ctrl</kbd>+<kbd>V</kbd><span>粘贴图片/视频进来</span></div>
+    <div><kbd>Delete</kbd><span>删当前文件（进回收站，按两下）</span></div>
+    <div><kbd>Esc</kbd><span>暂停并最小化</span></div>
+  </div>
+  <p class="w-note">全部在本机读取，图片和视频不会上传到任何地方</p>
+</div>
+
+<!-- ================= 主界面 ================= -->
+<div id="app">
+  <header id="top">
+    <button class="tbtn" data-act="prev" title="上一个 (←)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button class="tbtn" data-act="next" title="下一个 (→)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <div id="name">—</div>
+    <div id="path"></div>
+    <span id="pinDot" title="窗口已置顶，始终浮在其他应用之上">置顶</span>
+    <div id="count">0 / 0</div>
+    <div id="zoom">100%</div>
+    <button class="tbtn" data-act="fit" title="适应窗口 (1)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    </button>
+    <button class="tbtn" data-act="reload" title="重新扫描这个文件夹">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7M21 3v6h-6"/></svg>
+    </button>
+    <button class="tbtn" data-act="full" title="全屏 (F)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V5a2 2 0 0 1 2-2h4M21 9V5a2 2 0 0 0-2-2h-4M3 15v4a2 2 0 0 0 2 2h4M21 15v4a2 2 0 0 1-2 2h-4"/></svg>
+    </button>
+    <button class="tbtn" data-act="reopen" title="换一个文件夹">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/></svg>
+    </button>
+  </header>
+
+  <div id="stage">
+    <img id="img" alt="">
+    <video id="vid" playsinline preload="metadata"></video>
+
+    <div id="unsup">
+      <div class="big" id="unsupBig">这个格式打不开</div>
+      <div class="sm" id="unsupTxt">—</div>
+    </div>
+
+    <div id="hint"></div>
+
+    <div id="vctrl">
+      <div id="vbar">
+        <div id="vtrack">
+          <div id="vbuf"></div>
+          <div id="vfill"></div>
+          <div id="vknob"></div>
+        </div>
+      </div>
+      <div id="vrow">
+        <button id="vplay" title="播放 / 暂停 (空格)">
+          <svg id="vplayIcon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <span id="vtime">0:00 / 0:00</span>
+        <span class="sp"></span>
+        <button class="vbtn" id="vmute" title="静音 (M)">声音</button>
+        <button class="vbtn" id="vrate" title="播放速度">1.0×</button>
+        <button class="vbtn" id="vloop" title="循环播放 (L)">循环</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="film"></footer>
+</div>
+
+<input type="file" id="picker" webkitdirectory multiple style="display:none">
+
+<script>
+(function(){
+'use strict';
+
+/* 错误探针：把运行期错误直接显示出来，便于排查 */
+window.__errs = [];
+window.onerror = function(msg, src, line, col){
+  window.__errs.push(msg + ' @' + line + ':' + col);
+  try {
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;left:0;bottom:0;right:0;z-index:9999;background:#7a1d1d;color:#fff;font:12px monospace;padding:8px;white-space:pre-wrap';
+    d.textContent = '页面出错：' + msg + ' (行 ' + line + ')';
+    document.body.appendChild(d);
+  } catch(_){}
+  return false;
+};
+
+/* ============================================================
+   常量
+   ============================================================ */
+var IMG_EXT = {jpg:1,jpeg:1,jfif:1,png:1,webp:1,gif:1,bmp:1,avif:1,svg:1,ico:1,apng:1};
+var VID_EXT = {mp4:1,webm:1,ogv:1,m4v:1,mov:1,mkv:1};
+var UNSUP_EXT = {heic:1,heif:1,tif:1,tiff:1,psd:1,psb:1,ai:1,eps:1,raw:1,cr2:1,cr3:1,nef:1,arw:1,dng:1,orf:1,rw2:1,raf:1,'3fr':1};
+var IS_FILE_MODE = location.protocol === 'file:';
+
+/* ============================================================
+   状态
+   ============================================================ */
+var S = {
+  items: [],
+  idx: -1,
+  mode: 'fit',
+  scale: 1, tx: 0, ty: 0,
+  natW: 0, natH: 0,
+  loop: false,
+  rate: 1,
+  root: '',
+  generated: '',
+  selectPath: '',
+  lastFolder: ''
+};
+
+/* ============================================================
+   DOM
+   ============================================================ */
+function $(id){ return document.getElementById(id); }
+var elWelcome = $('welcome'), elApp = $('app'), elStage = $('stage');
+var elImg = $('img'), elVid = $('vid');
+var elName = $('name'), elPath = $('path'), elCount = $('count'), elZoom = $('zoom');
+var elFilm = $('film'), elHint = $('hint'), elPinDot = $('pinDot');
+var elUnsup = $('unsup'), elUnsupTxt = $('unsupTxt'), elUnsupBig = $('unsupBig');
+var elVCtrl = $('vctrl'), elVBar = $('vbar'), elVTrack = $('vtrack');
+var elVFill = $('vfill'), elVBuf = $('vbuf'), elVKnob = $('vknob');
+var elVTime = $('vtime'), elVPlay = $('vplay'), elVPlayIcon = $('vplayIcon');
+var elVMute = $('vmute'), elVRate = $('vrate'), elVLoop = $('vloop');
+var elWDrop = $('wdrop'), elPicker = $('picker');
+
+/* ============================================================
+   工具
+   ============================================================ */
+var collator = new Intl.Collator('zh-CN', {numeric:true, sensitivity:'base'});
+
+function extOf(name){ var i = name.lastIndexOf('.'); return i < 0 ? '' : name.slice(i+1).toLowerCase(); }
+function kindOf(ext){
+  if (IMG_EXT[ext]) return 'img';
+  if (VID_EXT[ext]) return 'vid';
+  return 'unsup';
+}
+function fmtTime(t){
+  if (!isFinite(t) || t < 0) t = 0;
+  var m = Math.floor(t / 60), s = Math.floor(t % 60);
+  return m + ':' + (s < 10 ? '0' + s : s);
+}
+function clamp(v,a,b){ return v < a ? a : (v > b ? b : v); }
+function escapeHtml(s){
+  return String(s).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+  });
+}
+var hintTimer = 0;
+function hint(html, ms){
+  elHint.innerHTML = html;
+  elHint.classList.add('on');
+  clearTimeout(hintTimer);
+  hintTimer = setTimeout(function(){ elHint.classList.remove('on'); }, ms || 2200);
+}
+
+/* ============================================================
+   载入清单
+   ============================================================ */
+function applyManifest(m){
+  if (!m || !m.items || !m.items.length){
+    showWelcome('没在清单里找到图片或视频，重新扫描一次试试');
+    return;
+  }
+  var items = m.items.map(function(it){
+    var ext = it.ext || extOf(it.name);
+    return {
+      name: it.name,
+      path: it.path || it.name,
+      url: it.url,
+      kind: it.kind || kindOf(ext),
+      ext: ext,
+      converted: !!it.converted,
+      pending: !!it.pending,
+      needsConvert: !!it.needsConvert
+    };
+  }).filter(function(it){ return it.url; });
+  items.sort(function(a,b){ return collator.compare(a.path, b.path); });
+  S.root = m.root || '';
+  S.generated = m.generated || '';
+  S.selectPath = m.select || '';
+  S.pendingCount = m.pending || 0;
+  start(items);
+  if (S.pendingCount > 0) startStatusPoll();
+}
+
+function loadManifest(){
+  // 1) 优先：启动器已把清单内联到页面（最稳，不受路径/缓存影响）
+  if (window.__MANIFEST__) { applyManifest(window.__MANIFEST__); return; }
+
+  // 2) 退回：外链 manifest.js（不带 query，避开 file:// 的缓存问题）
+  var sc = document.createElement('script');
+  sc.src = 'manifest.js';
+  sc.onload = function(){
+    if (window.__MANIFEST__) applyManifest(window.__MANIFEST__);
+    else showWelcome('清单是空的，重新扫描一次试试');
+  };
+  sc.onerror = function(){
+    showWelcome('没找到清单文件，请用「浮窗.bat」打开');
+  };
+  document.head.appendChild(sc);
+}
+
+/* ============================================================
+   后台转码状态轮询
+   启动器在 %LOCALAPPDATA%\KanPian\status.js 里写进度，
+   页面用带 ?t= 的 script 标签反复读（file:// 下不依赖 onload）
+   ============================================================ */
+var statusTimer = 0;
+var statusTick = 0;
+var statusPath = '';
+
+function startStatusPoll(){
+  if (statusTimer) return;
+  statusTimer = setInterval(pollStatus, 1200);
+  pollStatus();
+}
+
+function pollStatus(){
+  statusTick++;
+  var t = (new Date()).getTime();
+  var sc = document.createElement('script');
+  sc.src = 'status.js?t=' + t + '_' + statusTick;
+  document.head.appendChild(sc);
+  // file:// 下 script 的 onload 不可靠，用定时器读全局变量
+  setTimeout(function(){
+    if (sc.parentNode) sc.parentNode.removeChild(sc);
+    if (window.__TRANSCODE_STATUS__) handleStatus(window.__TRANSCODE_STATUS__);
+  }, 260);
+}
+
+function handleStatus(st){
+  if (!st || !st.items) return;
+  var changed = 0, doneAll = true;
+  Object.keys(st.items).forEach(function(rel){
+    var s = st.items[rel];
+    var it = findItemByPath(rel);
+    if (!it) return;
+    if (s.state === 'done' && s.url && it.url !== s.url){
+      it.url = s.url;
+      it.converted = true;
+      it.pending = false;
+      changed++;
+    } else if (s.state === 'error'){
+      if (it.pending){ it.pending = false; it.broken = true; changed++; }
+    } else if (s.state === 'pending' || s.state === 'running'){
+      doneAll = false;
+    }
+  });
+
+  if (changed){
+    // 缩略图重新填
+    S.items.forEach(function(it, i){
+      var cell = elFilm.children[i];
+      if (!cell) return;
+      var badge = cell.querySelector('.badge');
+      if (badge && it.kind === 'vid'){
+        badge.className = 'badge' + (it.pending ? ' pending' : '');
+        badge.textContent = it.pending ? '转码中' : '视频';
+      }
+      delete cell.dataset.filled;
+      var media = cell.querySelector('img,video');
+      if (media) media.remove();
+      fillThumb(cell);
+    });
+    // 当前正在看的正好转好了 → 重新加载
+    var cur = S.items[S.idx];
+    if (cur && cur.converted && !cur.pending &&
+        (cur.kind === 'vid')){
+      clearMedia();
+      var keep = S.idx;
+      S.idx = -1;
+      go(keep);
+    }
+  }
+
+  if (st.done || doneAll){
+    clearInterval(statusTimer);
+    statusTimer = 0;
+  }
+}
+
+function findItemByPath(rel){
+  for (var i = 0; i < S.items.length; i++){
+    if (S.items[i].path === rel) return S.items[i];
+  }
+  return null;
+}
+
+function showWelcome(msg){
+  elWelcome.classList.remove('hide');
+  elApp.classList.remove('on');
+  if (msg){
+    var sub = elWelcome.querySelector('.w-sub');
+    if (sub) sub.textContent = msg;
+  }
+}
+
+/* ============================================================
+   本机服务桥（刷新 / 粘贴 / 删除 / 最小化）
+   页面是 file:// 静态页，这四件事都要靠启动器起的小服务
+   ============================================================ */
+var API_PORT = (typeof window.__API_PORT__ === 'number') ? window.__API_PORT__ : 0;
+var API = 'http://127.0.0.1:' + API_PORT;
+var API_READY = API_PORT > 0;   // 服务是否已经应答过
+var API_OK = API_PORT > 0;      // 是否具备本机服务能力（端口给了就算）
+var fileTick = 0;
+var watchTimer = 0;
+var lastFp = '';
+var refreshBusy = false;
+
+// 启动器可能比服务先就绪，第一次探测失败不算数，隔一会儿再试一次
+function apiProbe(){
+  if (!API_OK) return Promise.resolve(false);
+  return apiCall('/state', { method: 'GET' }, 4000).then(function(r){
+    if (r && r.ok){ API_READY = true; return true; }
+    return false;
+  }).catch(function(){ return false; });
+}
+
+function apiCall(path, opts, timeoutMs){
+  if (!API_OK) return Promise.reject(new Error('无本机服务'));
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var timer = 0;
+  var p = fetch(API + path, Object.assign({
+    mode: 'cors',
+    cache: 'no-store',
+    signal: ctrl ? ctrl.signal : undefined
+  }, opts || {}));
+  if (ctrl){
+    timer = setTimeout(function(){ try { ctrl.abort(); } catch(_){} }, timeoutMs || 8000);
+  }
+  return p.then(function(r){
+    if (timer) clearTimeout(timer);
+    return r.json();
+  }, function(e){
+    if (timer) clearTimeout(timer);
+    throw e;
+  });
+}
+
+/* ---- 文件夹变动监听：只读指纹，变了才去取完整清单 ---- */
+function startWatch(){
+  if (!API_OK || watchTimer) return;
+  // 先探一次；探不到就隔 400ms 再试，最多 8 次（服务冷启动约 0.3~0.8 秒）
+  var tries = 0;
+  (function boot(){
+    apiProbe().then(function(ok){
+      if (ok){
+        if (!watchTimer){ watchTimer = setInterval(watchTick, 2000); watchTick(); }
+        return;
+      }
+      if (++tries < 8) { setTimeout(boot, 400); return; }
+      API_READY = false;
+    });
+  })();
+}
+
+function watchTick(){
+  if (refreshBusy) return;
+  fileTick++;
+  apiCall('/state?_=' + fileTick, null, 6000).then(function(st){
+    if (!st || !st.ok) return;
+    if (!lastFp){ lastFp = st.fp; return; }
+    if (st.fp !== lastFp){
+      lastFp = st.fp;
+      doRefresh();
+    }
+  }).catch(function(){});
+}
+
+/* ---- 重新取清单并原地更新（不重开窗口） ---- */
+function doRefresh(silent){
+  if (!API_OK || refreshBusy) return;
+  refreshBusy = true;
+  apiCall('/list', null, 15000).then(function(m){
+    refreshBusy = false;
+    if (!m || !m.items) return;
+    var keepPath = (S.items[S.idx] || {}).path || '';
+
+    var items = m.items.map(function(it){
+      var ext = it.ext || extOf(it.name);
+      return {
+        name: it.name,
+        path: it.path || it.name,
+        url: it.url,
+        kind: it.kind || kindOf(ext),
+        ext: ext,
+        converted: !!it.converted,
+        pending: !!it.pending,
+        needsConvert: !!it.needsConvert
+      };
+    }).filter(function(it){ return it.url; });
+    items.sort(function(a,b){ return collator.compare(a.path, b.path); });
+
+    if (!items.length){
+      S.items = [];
+      S.idx = -1;
+      elFilm.innerHTML = '';
+      clearMedia();
+      showWelcome('这个文件夹现在没有可看的图片或视频了');
+      return;
+    }
+
+    S.items = items;
+    S.root = m.root || S.root;
+    S.pendingCount = m.pending || 0;
+    S.generated = m.generated || S.generated;
+
+    // 尽量停在原来那个文件上；它被删了就停在原位置
+    var at = 0;
+    for (var i = 0; i < items.length; i++){
+      if (items[i].path === keepPath){ at = i; break; }
+    }
+    S.idx = -1;
+    clearMedia();
+    buildFilm();
+    go(at);
+    markFilm();
+    if (S.pendingCount > 0) startStatusPoll();
+
+    if (!silent) hint('已刷新，共 ' + items.length + ' 个');
+  }).catch(function(){
+    refreshBusy = false;
+    if (!silent) hint('刷新失败，稍后再试', 2600);
+  });
+}
+
+/* ---- 最小化窗口（ESC） ---- */
+function minimizeWindow(){
+  if (!API_OK){ hint('这个模式不支持最小化', 2000); return; }
+  if (elVid.classList.contains('on')){ try { elVid.pause(); } catch(_){} }
+  apiCall('/minimize', { method: 'POST' }, 4000).then(function(r){
+    if (!r || !r.ok) hint('最小化失败', 2000);
+  }).catch(function(){ hint('最小化失败', 2000); });
+}
+
+/* ---- 删除当前文件（Delete，进回收站） ---- */
+function deleteCurrent(){
+  var it = S.items[S.idx];
+  if (!it) return;
+  if (!API_OK){ hint('这个模式不能删文件', 2600); return; }
+
+  hint('再按一次 Delete 删除「' + escapeHtml(it.name) + '」<br><span style="color:#8a929e;font-size:11.5px">会移到回收站，可以还原</span>', 3200);
+
+  if (pendingDelete === it.path){
+    clearTimeout(pendingDeleteTimer);
+    pendingDelete = '';
+    apiCall('/delete?rel=' + encodeURIComponent(it.path), { method: 'POST' }, 12000).then(function(r){
+      if (r && r.ok){
+        hint('已移到回收站：' + escapeHtml(it.name), 2600);
+        doRefresh(true);
+      } else {
+        hint('删除失败：' + escapeHtml((r && r.error) || '未知原因'), 3600);
+      }
+    }).catch(function(){ hint('删除失败，服务没响应', 3000); });
+    return;
+  }
+
+  pendingDelete = it.path;
+  clearTimeout(pendingDeleteTimer);
+  pendingDeleteTimer = setTimeout(function(){ pendingDelete = ''; }, 3200);
+}
+var pendingDelete = '';
+var pendingDeleteTimer = 0;
+
+/* ---- 粘贴文件（Ctrl+V），自动复制到当前文件夹 ---- */
+function handlePasteFiles(files){
+  if (!files || !files.length) return false;
+  if (!API_OK){ hint('这个模式不能写入文件', 2800); return true; }
+  var list = [];
+  for (var i = 0; i < files.length; i++){
+    var f = files[i];
+    if (!f || !f.name) continue;
+    var e = extOf(f.name);
+    if (!(IMG_EXT[e] || VID_EXT[e] || UNSUP_EXT[e])) continue;
+    list.push(f);
+  }
+  if (!list.length){ hint('粘贴的内容里没有图片或视频', 2600); return true; }
+
+  hint('正在保存 ' + list.length + ' 个文件…', 8000);
+  var done = 0, failed = 0;
+
+  function next(idx){
+    if (idx >= list.length){
+      if (failed) hint('存好 ' + done + ' 个，' + failed + ' 个失败', 3600);
+      else hint('已存进文件夹：' + done + ' 个', 2600);
+      if (done) doRefresh(true);
+      return;
+    }
+    var f = list[idx];
+    apiCall('/upload?name=' + encodeURIComponent(f.name), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/octet-stream' },
+      body: f
+    }, 120000).then(function(r){
+      if (r && r.ok) done++; else failed++;
+      next(idx + 1);
+    }).catch(function(){
+      failed++;
+      next(idx + 1);
+    });
+  }
+  next(0);
+  return true;
+}
+
+document.addEventListener('paste', function(e){
+  var dt = e.clipboardData;
+  if (!dt) return;
+  var files = dt.files;
+  if (!files || !files.length) return;
+
+  // 从资源管理器复制＝原文件名＋原始字节（无损）；从看图软件复制＝重编码的 image.png
+  var orig = false;
+  if (dt.types){
+    for (var i = 0; i < dt.types.length; i++){
+      if (dt.types[i] === 'Files') orig = true;
+    }
+  }
+  if (handlePasteFiles(files)) e.preventDefault();
+  if (orig && !API_OK) hint('这个模式不能写入文件', 2600);
+});
+
+/* ---- 页面关闭时不再主动关服务 ----
+   同一文件夹可能开了好几个浮窗，共用一个服务；
+   谁关窗都去关服务会把别人的功能弄坏。改用服务端空闲自退。 */
+
+/* ============================================================
+   启动
+   ============================================================ */
+function start(items){
+  if (!items.length){ showWelcome('这个文件夹里没有可看的图片或视频'); return; }
+  S.items = items;
+  elWelcome.classList.add('hide');
+  elApp.classList.add('on');
+  document.title = '浮窗 · ' + (S.root ? S.root.split(/[\\/]/).filter(Boolean).pop() : '现场');
+  buildFilm();
+  // 从右键菜单进来时，直接定位到点选的那个文件
+  var at = 0;
+  if (S.selectPath){
+    for (var i = 0; i < items.length; i++){
+      if (items[i].path === S.selectPath){ at = i; break; }
+    }
+  }
+  go(at);
+}
+
+/* ============================================================
+   文件夹选择（手动）
+   ============================================================ */
+function openWithInput(){ elPicker.value = ''; elPicker.click(); }
+
+elPicker.addEventListener('change', function(){
+  var files = elPicker.files;
+  if (!files || !files.length) return;
+  var list = [];
+  for (var i = 0; i < files.length; i++){
+    var f = files[i];
+    if (!f || !f.name) continue;
+    if (f.name.charAt(0) === '.' || f.name.charAt(0) === '~') continue;
+    if (/^(Thumbs\.db|desktop\.ini)$/i.test(f.name)) continue;
+    var parts = (f.webkitRelativePath || f.name).split('/');
+    var path = parts.length > 1 ? parts.slice(1).join('/') : parts[0];
+    var ext = extOf(f.name);
+    list.push({ file:f, name:f.name, path:path, ext:ext, kind:kindOf(ext) });
+  }
+  if (!list.length){ hint('这个文件夹里没有可显示的内容', 3000); return; }
+  list.sort(function(a,b){ return collator.compare(a.path, b.path); });
+  S.root = files[0].webkitRelativePath.split('/')[0] || '';
+  start(list);
+});
+
+$('pickBtn').addEventListener('click', function(e){ e.stopPropagation(); openWithInput(); });
+elWDrop.addEventListener('click', function(e){
+  if (e.target === elWDrop || e.target.tagName === 'P') openWithInput();
+});
+
+/* 拖放 */
+['dragenter','dragover'].forEach(function(t){
+  window.addEventListener(t, function(e){ e.preventDefault(); e.stopPropagation(); elWDrop.classList.add('on'); });
+});
+window.addEventListener('dragleave', function(e){
+  e.preventDefault(); e.stopPropagation();
+  if (!e.relatedTarget) elWDrop.classList.remove('on');
+});
+window.addEventListener('drop', function(e){
+  e.preventDefault(); e.stopPropagation();
+  elWDrop.classList.remove('on');
+  var dt = e.dataTransfer;
+  if (!dt) return;
+
+  var entries = [];
+  if (dt.items && dt.items.length){
+    for (var i = 0; i < dt.items.length; i++){
+      var it = dt.items[i];
+      if (it.kind !== 'file') continue;
+      var ent = it.webkitGetAsEntry ? it.webkitGetAsEntry() : null;
+      if (ent) entries.push(ent);
+    }
+  }
+  if (entries.length){
+    var all = [], pending = entries.length, closed = false;
+    var done = function(){
+      if (closed) return;
+      if (--pending === 0){ closed = true; if (all.length) handleDroppedFiles(all); else hint('没读到文件', 2400); }
+    };
+    entries.forEach(function(ent){ readEntry(ent, all, done); });
+  } else if (dt.files && dt.files.length){
+    handleDroppedFiles(dt.files);
+  }
+});
+
+function handleDroppedFiles(filesArr){
+  var list = [];
+  for (var i = 0; i < filesArr.length; i++){
+    var f = filesArr[i];
+    if (!f || !f.name) continue;
+    if (f.name.charAt(0) === '.') continue;
+    var rel = (f.webkitRelativePath || f.name);
+    var parts = rel.split('/');
+    if (parts.length > 2) parts = parts.slice(1);
+    var path = parts.join('/');
+    var ext = extOf(f.name);
+    list.push({ file:f, name:f.name, path:path, ext:ext, kind:kindOf(ext) });
+  }
+  if (!list.length){ hint('没有可显示的文件', 2400); return; }
+  list.sort(function(a,b){ return collator.compare(a.path, b.path); });
+  start(list);
+}
+
+function readEntry(entry, out, done){
+  if (entry.isFile){
+    entry.file(function(f){
+      f.__rel = entry.fullPath.replace(/^\//,'');
+      out.push(f);
+      done();
+    }, done);
+  } else if (entry.isDirectory){
+    var reader = entry.createReader(), all = [], finished = false;
+    var pump = function(){
+      reader.readEntries(function(ents){
+        if (!ents.length){
+          if (finished) return;
+          finished = true;
+          if (!all.length){ done(); return; }
+          var pending = all.length;
+          all.forEach(function(en){ readEntry(en, out, function(){ if (--pending === 0) done(); }); });
+          return;
+        }
+        all = all.concat(Array.prototype.slice.call(ents));
+        pump();
+      }, function(){ if (!finished){ finished = true; done(); } });
+    };
+    pump();
+  } else { done(); }
+}
+
+/* ============================================================
+   胶片条
+   ============================================================ */
+var thumbObserver = null;
+var urlCache = new Map();
+
+function buildFilm(){
+  elFilm.innerHTML = '';
+  if (thumbObserver) thumbObserver.disconnect();
+
+  var useObs = ('IntersectionObserver' in window);
+  if (useObs){
+    thumbObserver = new IntersectionObserver(function(ents){
+      ents.forEach(function(en){
+        if (en.isIntersecting){ fillThumb(en.target); thumbObserver.unobserve(en.target); }
+      });
+    }, {root: elFilm, rootMargin: '320px'});
+  }
+
+  S.items.forEach(function(it, i){
+    var cell = document.createElement('div');
+    cell.className = 'cell';
+    cell.dataset.i = i;
+    cell.title = it.path + (it.kind === 'vid' ? '（视频）' : '');
+
+    var no = document.createElement('div');
+    no.className = 'no';
+    no.textContent = i + 1;
+    cell.appendChild(no);
+
+    if (it.kind === 'vid'){
+      var b = document.createElement('div');
+      b.className = 'badge' + (it.pending ? ' pending' : '');
+      b.textContent = it.pending ? '转码中' : '视频';
+      cell.appendChild(b);
+    } else if (it.kind === 'unsup'){
+      var b2 = document.createElement('div');
+      b2.className = 'badge warn'; b2.textContent = it.ext.toUpperCase();
+      cell.appendChild(b2);
+    }
+
+    elFilm.appendChild(cell);
+    if (useObs) thumbObserver.observe(cell);
+    else fillThumb(cell);
+  });
+}
+
+function srcOf(it){
+  if (it.url) return it.url;
+  if (it.file){
+    var k = it.path;
+    if (urlCache.has(k)) return urlCache.get(k);
+    var u = URL.createObjectURL(it.file);
+    if (urlCache.size > 120){
+      var firstKey = urlCache.keys().next().value;
+      URL.revokeObjectURL(urlCache.get(firstKey));
+      urlCache.delete(firstKey);
+    }
+    urlCache.set(k, u);
+    return u;
+  }
+  return '';
+}
+
+function fillThumb(cell){
+  if (cell.dataset.filled) return;
+  cell.dataset.filled = '1';
+  var it = S.items[+cell.dataset.i];
+  if (!it || it.kind === 'unsup') return;
+  if (it.pending) return;
+  var src = srcOf(it);
+  if (!src) return;
+
+  if (it.kind === 'img'){
+    var im = document.createElement('img');
+    im.src = src;
+    im.alt = '';
+    cell.insertBefore(im, cell.firstChild);
+  } else {
+    var v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.preload = 'metadata'; v.src = src;
+    v.addEventListener('loadedmetadata', function(){
+      try { v.currentTime = Math.min(1, (v.duration || 2) * 0.1); } catch(_){}
+    }, {once:true});
+    v.addEventListener('seeked', function(){ try { v.pause(); } catch(_){} }, {once:true});
+    cell.insertBefore(v, cell.firstChild);
+  }
+}
+
+function markFilm(){
+  var cells = elFilm.children;
+  for (var i = 0; i < cells.length; i++) cells[i].classList.toggle('cur', i === S.idx);
+  var cur = cells[S.idx];
+  if (cur && cur.getBoundingClientRect){
+    var r = cur.getBoundingClientRect(), fr = elFilm.getBoundingClientRect();
+    if (r.left < fr.left + 10 || r.right > fr.right - 10){
+      cur.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'});
+    }
+  }
+}
+
+elFilm.addEventListener('click', function(e){
+  var cell = e.target.closest ? e.target.closest('.cell') : null;
+  if (cell) go(+cell.dataset.i);
+});
+
+/* ============================================================
+   显示
+   ============================================================ */
+function clearMedia(){
+  elImg.classList.remove('on');
+  elImg.removeAttribute('src');
+  elVid.classList.remove('on');
+  try { elVid.pause(); } catch(_){}
+  elVid.removeAttribute('src');
+  try { elVid.load(); } catch(_){}
+  elVCtrl.classList.remove('on','show');
+  elUnsup.classList.remove('on');
+  elStage.classList.remove('grab');
+}
+
+function go(i){
+  if (!S.items.length) return;
+  i = clamp(i, 0, S.items.length - 1);
+  if (i === S.idx && (elImg.classList.contains('on') || elVid.classList.contains('on'))) return;
+
+  clearMedia();
+  S.idx = i;
+  var it = S.items[i];
+
+  elName.textContent = it.name;
+  elPath.textContent = (it.path && it.path !== it.name) ? it.path : (S.root || '');
+  elCount.textContent = (i + 1) + ' / ' + S.items.length;
+  markFilm();
+
+  if (it.kind === 'img') showImage(it);
+  else if (it.kind === 'vid') showVideo(it);
+  else showUnsup(it);
+}
+
+function showUnsup(it){
+  elZoom.textContent = '—';
+  elUnsupBig.textContent = '这个格式打不开';
+  elUnsupTxt.innerHTML =
+    '文件：<b style="color:#e9ecf1">' + escapeHtml(it.name) + '</b><br>' +
+    'HEIC / RAW / PSD 这类格式浏览器打不开。<br>需要的话我可以帮你批量转成 JPG 再放进来。';
+  elUnsup.classList.add('on');
+}
+
+function showImage(it){
+  S.mode = 'fit';
+  var src = srcOf(it);
+  elImg.onload = function(){
+    S.natW = elImg.naturalWidth;
+    S.natH = elImg.naturalHeight;
+    elImg.classList.add('on');
+    fitNow();
+  };
+  elImg.onerror = function(){
+    elUnsupTxt.innerHTML = '这张图读不出来，可能文件损坏或格式不被支持。';
+    elUnsup.classList.add('on');
+  };
+  elImg.src = src;
+  elStage.classList.add('grab');
+}
+
+function showVideo(it){
+  // 还在后台转码：先给个明确提示，不要拿 HEVC 原文件去解（会黑屏）
+  if (it.pending){
+    elZoom.textContent = '—';
+    elUnsupBig.textContent = '正在转码，稍等就好';
+    elUnsupTxt.innerHTML =
+      '<div style="color:#8a929e;font-size:12.5px;line-height:1.75">' +
+      '这是 H.265（HEVC）视频，浏览器自己解不了，启动器已经在后台转成能播的格式。<br>' +
+      '转好会<b style="color:#c9ced6">自动出现</b>，不用重新打开，也<b style="color:#c9ced6">可以先看别的照片</b>。</div>' +
+      '<div style="color:#5f6772;font-size:12px;margin-top:14px">' + escapeHtml(it.name) + '</div>';
+    elUnsup.classList.add('on');
+    return;
+  }
+  // 走到这里说明不是 pending，标题恢复原文案
+  elUnsupBig.textContent = '这个格式打不开';
+  var src = srcOf(it);
+  S.mode = 'fit';
+  elVPlayIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+  elVTime.textContent = '0:00 / 0:00';
+  elVFill.style.width = '0%';
+  elVBuf.style.width = '0%';
+  elVKnob.style.left = '0%';
+  elVCtrl.classList.add('on');
+
+  elVid.onloadedmetadata = function(){
+    S.natW = elVid.videoWidth || 1280;
+    S.natH = elVid.videoHeight || 720;
+    elVid.style.width = S.natW + 'px';
+    elVid.style.height = S.natH + 'px';
+    elVid.classList.add('on');
+    fitNow();
+    elVTime.textContent = '0:00 / ' + fmtTime(elVid.duration);
+    elVid.playbackRate = S.rate;
+    var p = elVid.play();
+    if (p && p.catch){
+      p.catch(function(){
+        elVPlayIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+        hint('按 <b>空格</b> 开始播放', 2400);
+      });
+    }
+  };
+  elVid.onerror = function(){
+    var it2 = S.items[S.idx] || {};
+    elUnsupBig.textContent = '这个格式打不开';
+    if (it2.converted){
+      elUnsupTxt.innerHTML = '转码后仍无法播放，可能文件损坏。<br>' +
+        '<span style="color:#8a929e;font-size:12px">原文件：' + escapeHtml(it2.name) + '</span>';
+    } else if (it2.needsConvert){
+      elUnsupTxt.innerHTML =
+        '这个视频是 <b style="color:#e9ecf1">H.265 / HEVC</b>，本机没有对应解码器，浏览器解不了。<br><br>' +
+        '用「浮窗」启动器打开时会自动转码，转一次以后就能直接播。<br>' +
+        '<span style="color:#8a929e;font-size:12px">或者装一次微软的 HEVC 视频扩展也能解决。</span>';
+    } else {
+      elUnsupTxt.innerHTML = '这个视频浏览器解不了码（可能是 H.265 / HEVC 或专业格式）。';
+    }
+    elUnsup.classList.add('on');
+  };
+
+  elVid.src = src;
+  elVid.load();
+  elStage.classList.add('grab');
+}
+
+/* ============================================================
+   缩放 / 平移
+   ============================================================ */
+function curEl(){ return elVid.classList.contains('on') ? elVid : (elImg.classList.contains('on') ? elImg : null); }
+
+function apply(){
+  var el = curEl();
+  if (!el) return;
+  el.style.transform = 'translate(-50%,-50%) translate(' + S.tx + 'px,' + S.ty + 'px) scale(' + S.scale + ')';
+  elZoom.textContent = Math.round(S.scale * 100) + '%';
+}
+
+function fitScale(){
+  if (!S.natW || !S.natH) return 1;
+  var pad = 18;
+  var sw = Math.max(40, elStage.clientWidth - pad);
+  var sh = Math.max(40, elStage.clientHeight - pad);
+  return Math.min(sw / S.natW, sh / S.natH, 1);
+}
+
+function fitNow(){ S.mode = 'fit'; S.scale = fitScale(); S.tx = 0; S.ty = 0; apply(); }
+function actualSize(){ S.mode = 'manual'; S.scale = 1; S.tx = 0; S.ty = 0; apply(); }
+
+function zoomAt(cx, cy, factor){
+  if (!curEl()) return;
+  var ns = clamp(S.scale * factor, 0.02, 24);
+  if (Math.abs(ns - S.scale) < 1e-7) return;
+  var k = ns / S.scale;
+  var rect = elStage.getBoundingClientRect();
+  var mx = cx - rect.left - rect.width / 2;
+  var my = cy - rect.top - rect.height / 2;
+  S.tx = mx - (mx - S.tx) * k;
+  S.ty = my - (my - S.ty) * k;
+  S.scale = ns;
+  S.mode = 'manual';
+  apply();
+}
+
+elStage.addEventListener('wheel', function(e){
+  if (!curEl()) return;
+  e.preventDefault();
+  var f = clamp(Math.pow(1.0016, -e.deltaY), 0.5, 2);
+  zoomAt(e.clientX, e.clientY, f);
+}, {passive:false});
+
+var drag = null;
+elStage.addEventListener('mousedown', function(e){
+  if (e.button !== 0 || !curEl()) return;
+  if (e.target.closest && e.target.closest('#vctrl')) return;
+  drag = { x:e.clientX, y:e.clientY, tx:S.tx, ty:S.ty };
+  elStage.classList.add('grabbing');
+  e.preventDefault();
+});
+window.addEventListener('mousemove', function(e){
+  if (!drag) return;
+  S.tx = drag.tx + (e.clientX - drag.x);
+  S.ty = drag.ty + (e.clientY - drag.y);
+  S.mode = 'manual';
+  apply();
+});
+window.addEventListener('mouseup', function(){
+  if (!drag) return;
+  drag = null;
+  elStage.classList.remove('grabbing');
+});
+
+elStage.addEventListener('dblclick', function(e){
+  if (e.target.closest && e.target.closest('#vctrl')) return;
+  if (!curEl()) return;
+  if (S.scale > fitScale() * 1.35) fitNow();
+  else { S.scale = 1; S.tx = 0; S.ty = 0; S.mode = 'manual'; apply(); }
+});
+
+var rsTimer = 0;
+window.addEventListener('resize', function(){
+  clearTimeout(rsTimer);
+  rsTimer = setTimeout(function(){ if (S.mode === 'fit') fitNow(); }, 90);
+});
+
+/* ============================================================
+   视频控制
+   ============================================================ */
+function togglePlay(){
+  if (!elVid.classList.contains('on')) return;
+  if (elVid.paused){
+    var p = elVid.play();
+    if (p && p.catch) p.catch(function(){});
+  } else { elVid.pause(); }
+}
+elVPlay.addEventListener('click', togglePlay);
+elVid.addEventListener('play', function(){ elVPlayIcon.innerHTML = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>'; });
+elVid.addEventListener('pause', function(){ elVPlayIcon.innerHTML = '<path d="M8 5v14l11-7z"/>'; });
+elVid.addEventListener('timeupdate', updateProgress);
+elVid.addEventListener('progress', updateProgress);
+elVid.addEventListener('ended', function(){ elVPlayIcon.innerHTML = '<path d="M8 5v14l11-7z"/>'; });
+
+function updateProgress(){
+  var d = elVid.duration;
+  if (!isFinite(d) || d <= 0) return;
+  var pct = (elVid.currentTime / d) * 100;
+  elVFill.style.width = pct + '%';
+  elVKnob.style.left = pct + '%';
+  elVTime.textContent = fmtTime(elVid.currentTime) + ' / ' + fmtTime(d);
+  try {
+    if (elVid.buffered.length) elVBuf.style.width = (elVid.buffered.end(elVid.buffered.length - 1) / d * 100) + '%';
+  } catch(_){}
+}
+
+var seeking = false;
+function seekFromEvent(e){
+  var d = elVid.duration;
+  if (!isFinite(d) || d <= 0) return;
+  var r = elVTrack.getBoundingClientRect();
+  var x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+  var pct = clamp(x / r.width, 0, 1);
+  elVid.currentTime = pct * d;
+  elVFill.style.width = (pct * 100) + '%';
+  elVKnob.style.left = (pct * 100) + '%';
+}
+elVBar.addEventListener('mousedown', function(e){ seeking = true; seekFromEvent(e); e.preventDefault(); });
+window.addEventListener('mousemove', function(e){ if (seeking) seekFromEvent(e); });
+window.addEventListener('mouseup', function(){ seeking = false; });
+
+function toggleMute(){
+  elVid.muted = !elVid.muted;
+  elVMute.classList.toggle('act', elVid.muted);
+  elVMute.textContent = elVid.muted ? '静音' : '声音';
+}
+elVMute.addEventListener('click', toggleMute);
+
+elVRate.addEventListener('click', function(){
+  var rates = [1, 1.5, 2, 0.5];
+  var i = rates.indexOf(S.rate);
+  S.rate = rates[(i + 1) % rates.length];
+  elVid.playbackRate = S.rate;
+  elVRate.textContent = S.rate.toFixed(1) + '×';
+  elVRate.classList.toggle('act', S.rate !== 1);
+});
+
+elVLoop.addEventListener('click', function(){
+  S.loop = !S.loop;
+  elVid.loop = S.loop;
+  elVLoop.classList.toggle('act', S.loop);
+});
+
+var vctrlTimer = 0;
+elStage.addEventListener('mousemove', function(){
+  if (!elVid.classList.contains('on')) return;
+  elVCtrl.classList.add('show');
+  clearTimeout(vctrlTimer);
+  vctrlTimer = setTimeout(function(){ if (!elVid.paused) elVCtrl.classList.remove('show'); }, 2200);
+});
+elStage.addEventListener('mouseleave', function(){
+  if (!elVid.paused) elVCtrl.classList.remove('show');
+});
+
+/* ============================================================
+   键盘
+   ============================================================ */
+document.addEventListener('keydown', function(e){
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  var k = e.key;
+
+  if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown'){ go(S.idx + 1); e.preventDefault(); return; }
+  if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp'){ go(S.idx - 1); e.preventDefault(); return; }
+
+  switch (k){
+    case ' ': togglePlay(); e.preventDefault(); break;
+    case 'Home': go(0); e.preventDefault(); break;
+    case 'End': go(S.items.length - 1); e.preventDefault(); break;
+    case 'f': case 'F': toggleFull(); break;
+    case 'Escape':
+      // 全屏时先退全屏；否则「暂停并最小化」
+      if (document.fullscreenElement) document.exitFullscreen();
+      else minimizeWindow();
+      break;
+    case 'Delete':
+      deleteCurrent();
+      e.preventDefault();
+      break;
+    case '1': fitNow(); break;
+    case '0': actualSize(); break;
+    case '+': case '=':
+      zoomAt(elStage.getBoundingClientRect().left + elStage.clientWidth/2,
+             elStage.getBoundingClientRect().top + elStage.clientHeight/2, 1.25);
+      break;
+    case '-': case '_':
+      zoomAt(elStage.getBoundingClientRect().left + elStage.clientWidth/2,
+             elStage.getBoundingClientRect().top + elStage.clientHeight/2, 0.8);
+      break;
+    case 'm': case 'M': if (elVid.classList.contains('on')) toggleMute(); break;
+    case 'l': case 'L': if (elVid.classList.contains('on')) elVLoop.click(); break;
+    case 'r': case 'R': if (IS_FILE_MODE) location.reload(); break;
+  }
+});
+
+function toggleFull(){
+  if (document.fullscreenElement) document.exitFullscreen();
+  else if (elApp.requestFullscreen) elApp.requestFullscreen().catch(function(){});
+}
+
+var idleTimer = 0;
+function poke(){
+  document.body.classList.remove('idle');
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(function(){ if (document.fullscreenElement) document.body.classList.add('idle'); }, 2600);
+}
+document.addEventListener('mousemove', poke);
+document.addEventListener('keydown', poke);
+document.addEventListener('fullscreenchange', poke);
+
+/* 顶栏 */
+document.getElementById('top').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!b) return;
+  var a = b.dataset.act;
+  if (a === 'prev') go(S.idx - 1);
+  else if (a === 'next') go(S.idx + 1);
+  else if (a === 'fit') fitNow();
+  else if (a === 'full') toggleFull();
+  else if (a === 'reopen') openWithInput();
+  else if (a === 'reload'){
+    if (IS_FILE_MODE) location.reload();
+    else hint('手动选择的文件夹请重新选择一次', 2400);
+  }
+});
+
+/* 置顶标记 */
+(function(){
+  var q = location.search;
+  if (/[?&]pin=1/.test(q)) elPinDot.classList.add('on');
+})();
+
+/* ============================================================
+   启动
+   ============================================================ */
+try {
+  if (IS_FILE_MODE){
+    loadManifest();
+    startWatch();
+  } else {
+    showWelcome(null);
+  }
+} catch (e) {
+  document.title = '浮窗';
+  showWelcome('页面初始化出错：' + (e && e.message ? e.message : '未知'));
+}
+
+window.__viewer = { state:S, go:go, fit:fitNow, zoomAt:zoomAt, start:start, version:'1.1' };
+
+})();
+</script>
+</body>
+</html>
