@@ -1,0 +1,23 @@
+# 换机包 / 转码器
+ffmpeg/
+*.zip
+*.rar
+*.7z
+
+# Windows
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*~
+
+# PowerShell
+*.ps1.bak
+
+# 临时
+*.tmp
+*.log
