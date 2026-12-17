@@ -22,6 +22,19 @@ param(
 
 $ErrorActionPreference = 'SilentlyContinue'
 
+# 单例：同一时间只允许一个守护进程。
+# 不加这个的话，每次启动浮窗都会再拉起一个，反复开关会堆出好几个，
+# 它们互相抢着 Pin/Unpin，用户点「取消置顶」后会被另一个守护立刻补回来，
+# 表现就是「取消不掉」。用 Global\ 前缀让同一台机器的所有会话共用一个实例。
+$guardMtx = New-Object System.Threading.Mutex($false, 'Global\FuchuangTopGuard')
+$guardOwned = $false
+try { $guardOwned = $guardMtx.WaitOne(0) } catch { $guardOwned = $false }
+if (-not $guardOwned) {
+  # 已经有守护在跑了，它按标题能自己找到窗口，直接退出即可
+  try { $guardMtx.Dispose() } catch { }
+  exit 0
+}
+
 Add-Type -TypeDefinition @'
 using System;
 using System.Text;
@@ -104,4 +117,6 @@ while ((Get-Date) -lt $deadline) {
   Start-Sleep -Milliseconds $IntervalMs
 }
 
+try { $guardMtx.ReleaseMutex() } catch { }
+try { $guardMtx.Dispose() } catch { }
 exit 0

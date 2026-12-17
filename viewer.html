@@ -80,11 +80,22 @@
   }
   .tbtn:hover{background:rgba(255,255,255,.09);color:var(--fg)}
   .tbtn.on{color:var(--acc)}
-  #pinDot{
-    display:none;flex:0 0 auto;padding:2px 7px;border-radius:5px;
-    background:rgba(77,163,255,.16);color:var(--acc);font-size:10.5px;
+  #pinBtn{
+    display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;
+    height:24px;padding:0 9px 0 7px;margin-right:2px;
+    border:0;border-radius:6px;cursor:pointer;
+    background:rgba(255,255,255,.07);color:var(--dim);
+    font-size:11.5px;font-family:inherit;
+    transition:background .13s,color .13s;
   }
-  #pinDot.on{display:block}
+  #pinBtn:hover{background:rgba(255,255,255,.12);color:var(--fg)}
+  /* 已置顶：实心强调色，一眼看出「现在钉住了」 */
+  #pinBtn.on{background:rgba(77,163,255,.18);color:var(--acc)}
+  #pinBtn.on:hover{background:rgba(77,163,255,.27)}
+  /* 不可用（本机服务没起来）：压暗且禁止点击 */
+  #pinBtn.off{opacity:.42;cursor:default;background:rgba(255,255,255,.04)}
+  #pinBtn.off:hover{background:rgba(255,255,255,.04);color:var(--dim)}
+  #pinBtn:active{transform:translateY(.5px)}
 
   #stage{position:relative;flex:1;min-height:0;overflow:hidden;background:radial-gradient(1100px 640px at 50% 44%,#151922 0%,#0b0d10 72%)}
   #stage.grab{cursor:grab}
@@ -243,7 +254,10 @@
     </button>
     <div id="name">—</div>
     <div id="path"></div>
-    <span id="pinDot" title="窗口已置顶，始终浮在其他应用之上">置顶</span>
+    <button id="pinBtn" type="button" data-act="pin" title="窗口置顶（点击切换）">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 3h6l-1 6 3.5 3.5V15H6.5v-2.5L10 9z"/></svg>
+      <span id="pinTxt">置顶</span>
+    </button>
     <div id="count">0 / 0</div>
     <div id="zoom">100%</div>
     <button class="tbtn" data-act="fit" title="适应窗口 (1)">
@@ -295,7 +309,8 @@
   <footer id="film"></footer>
 </div>
 
-<input type="file" id="picker" webkitdirectory multiple style="display:none">
+<!-- 不再用 <input webkitdirectory>：那个会让 Edge 弹「是否上传到此站点」，
+     且后端不知道目录变了、视频不转码。选目录改由 serve.ps1 弹系统对话框。 -->
 
 <script>
 (function(){
@@ -346,13 +361,13 @@ function $(id){ return document.getElementById(id); }
 var elWelcome = $('welcome'), elApp = $('app'), elStage = $('stage');
 var elImg = $('img'), elVid = $('vid');
 var elName = $('name'), elPath = $('path'), elCount = $('count'), elZoom = $('zoom');
-var elFilm = $('film'), elHint = $('hint'), elPinDot = $('pinDot');
+var elFilm = $('film'), elHint = $('hint'), elPinBtn = $('pinBtn'), elPinTxt = $('pinTxt');
 var elUnsup = $('unsup'), elUnsupTxt = $('unsupTxt'), elUnsupBig = $('unsupBig');
 var elVCtrl = $('vctrl'), elVBar = $('vbar'), elVTrack = $('vtrack');
 var elVFill = $('vfill'), elVBuf = $('vbuf'), elVKnob = $('vknob');
 var elVTime = $('vtime'), elVPlay = $('vplay'), elVPlayIcon = $('vplayIcon');
 var elVMute = $('vmute'), elVRate = $('vrate'), elVLoop = $('vloop');
-var elWDrop = $('wdrop'), elPicker = $('picker');
+var elWDrop = $('wdrop');
 
 /* ============================================================
    工具
@@ -779,31 +794,73 @@ function start(items){
 /* ============================================================
    文件夹选择（手动）
    ============================================================ */
-function openWithInput(){ elPicker.value = ''; elPicker.click(); }
+/* 「换个文件夹」入口统一走 switchFolder()，见下方定义 */
 
-elPicker.addEventListener('change', function(){
-  var files = elPicker.files;
-  if (!files || !files.length) return;
+/* 换文件夹：走后端选目录。
+   原先用页面里的 <input webkitdirectory> 是死路 ——
+   ① Edge 会弹「是否将 N 个文件上传到此站点」，其实什么都没上传，只是本地读；
+   ② 后端完全不知道目录变了，转码 worker 不启动 → 视频全黑。
+   由 serve.ps1 弹系统对话框选目录，两个问题一起解决。 */
+var switching = false;
+function switchFolder(){
+  if (!API_OK || switching) return;
+  switching = true;
+  apiCall('/switch', null, 10000).then(function(r){
+    if (!r || !r.ok){
+      switching = false;
+      hint(r && r.busy ? '正在选择中…' : '切换失败，服务没响应', 3000);
+      return;
+    }
+    hint('请在弹出窗口里选文件夹…', 60000);
+    pollSwitch(0);
+  }).catch(function(){ switching = false; hint('切换失败', 3000); });
+}
+
+/* 后端已改为异步选目录（否则会阻塞服务、页面像卡死），这里轮询结果。
+   最多等 5 分钟，超时就当放弃，避免状态挂死。 */
+function pollSwitch(n){
+  if (n > 600){ switching = false; hint('已取消', 1500); return; }
+  setTimeout(function(){
+    apiCall('/switch/poll', null, 8000).then(function(r){
+      if (!r){ pollSwitch(n + 1); return; }
+      if (r.pending){ pollSwitch(n + 1); return; }
+      switching = false;
+      if (r.cancelled){ hint('已取消', 1500); return; }
+      if (r.ok && r.manifest && r.manifest.items && r.manifest.items.length){
+        adopt(r.manifest);
+        hint('已切换到「' + (r.root || '') + '」', 2500);
+      } else if (r.ok){
+        hint('这个文件夹里没有可显示的内容', 3000);
+      } else {
+        hint('切换失败', 3000);
+      }
+    }).catch(function(){ pollSwitch(n + 1); });
+  }, 500);
+}
+
+/* 把后端给的清单直接变成当前列表 */
+function adopt(m){
   var list = [];
-  for (var i = 0; i < files.length; i++){
-    var f = files[i];
-    if (!f || !f.name) continue;
-    if (f.name.charAt(0) === '.' || f.name.charAt(0) === '~') continue;
-    if (/^(Thumbs\.db|desktop\.ini)$/i.test(f.name)) continue;
-    var parts = (f.webkitRelativePath || f.name).split('/');
-    var path = parts.length > 1 ? parts.slice(1).join('/') : parts[0];
-    var ext = extOf(f.name);
-    list.push({ file:f, name:f.name, path:path, ext:ext, kind:kindOf(ext) });
+  var items = m.items || [];
+  for (var i = 0; i < items.length; i++){
+    var it = items[i];
+    if (!it || !it.url) continue;
+    list.push({
+      url: it.url, name: it.name, path: it.path, ext: it.ext,
+      kind: it.kind, pending: !!it.pending, converted: !!it.converted,
+      needsConvert: !!it.needsConvert, src: it.url
+    });
   }
-  if (!list.length){ hint('这个文件夹里没有可显示的内容', 3000); return; }
-  list.sort(function(a,b){ return collator.compare(a.path, b.path); });
-  S.root = files[0].webkitRelativePath.split('/')[0] || '';
+  if (!list.length) return;
+  S.root = m.root || '';
   start(list);
-});
-
-$('pickBtn').addEventListener('click', function(e){ e.stopPropagation(); openWithInput(); });
+  // 新目录的视频要靠后台转码，挂上进度轮询，转好一个换一个
+  S.pendingCount = m.pending || 0;
+  if (S.pendingCount > 0) startStatusPoll();
+}
+$('pickBtn').addEventListener('click', function(e){ e.stopPropagation(); switchFolder(); });
 elWDrop.addEventListener('click', function(e){
-  if (e.target === elWDrop || e.target.tagName === 'P') openWithInput();
+  if (e.target === elWDrop || e.target.tagName === 'P') switchFolder();
 });
 
 /* 拖放 */
@@ -1335,18 +1392,77 @@ document.getElementById('top').addEventListener('click', function(e){
   else if (a === 'next') go(S.idx + 1);
   else if (a === 'fit') fitNow();
   else if (a === 'full') toggleFull();
-  else if (a === 'reopen') openWithInput();
+  else if (a === 'reopen') switchFolder();
+  else if (a === 'pin') togglePin();
   else if (a === 'reload'){
     if (IS_FILE_MODE) location.reload();
     else hint('手动选择的文件夹请重新选择一次', 2400);
   }
 });
 
-/* 置顶标记 */
-(function(){
-  var q = location.search;
-  if (/[?&]pin=1/.test(q)) elPinDot.classList.add('on');
-})();
+/* ============================================================
+   置顶开关
+   状态永远以本机服务实测为准 —— 置顶会被 Edge / DWM 在内部重排时抹掉，
+   只看「点了什么」会得出错误结论，必须回头问窗口的真实 WS_EX_TOPMOST。
+   ============================================================ */
+var pinWanted = /[?&]pin=1/.test(location.search);   // 期望状态，由启动器 -NoPin 决定初始值
+var pinPollTimer = 0;
+var pinBusy = false;
+var pinLastClick = 0;
+
+function paintPin(isOn, usable){
+  if (!elPinBtn) return;
+  elPinBtn.classList.toggle('on',   !!isOn && usable !== false);
+  elPinBtn.classList.toggle('off',  usable === false);
+  if (elPinTxt) elPinTxt.textContent = (usable === false) ? '置顶不可用' : (isOn ? '已置顶' : '未置顶');
+  elPinBtn.title = (usable === false)
+    ? '本机服务未启动，无法置顶（重启浮窗即可恢复）'
+    : (isOn ? '当前已置顶，点击取消置顶' : '当前未置顶，点击置顶');
+}
+
+function readPin(){
+  if (!API_OK) { paintPin(false, false); return; }
+  apiCall('/pin', { method: 'GET' }, 4000).then(function(r){
+    if (!r || !r.ok) { paintPin(false, false); return; }
+    pinWanted = !!r.pinned;          // 以实测为准，顺带纠正期望值
+    paintPin(!!r.pinned, true);
+  }).catch(function(){ paintPin(false, false); });
+}
+
+function togglePin(){
+  if (pinBusy) return;
+  if (!API_OK){ hint('这个模式不支持置顶', 2000); return; }
+  pinBusy = true;
+  pinLastClick = Date.now();
+  var next = !pinWanted;
+  apiCall('/pin?on=' + (next ? '1' : '0'), { method: 'GET' }, 4000).then(function(r){
+    pinBusy = false;
+    if (!r || !r.ok){ hint('置顶失败，窗口可能已关闭', 2600); readPin(); return; }
+    pinWanted = !!r.pinned;
+    paintPin(!!r.pinned, true);
+    hint(r.pinned ? '已置顶，会浮在 CAD / D5 上面' : '已取消置顶', 1800);
+  }).catch(function(){
+    pinBusy = false;
+    hint('置顶失败', 2000);
+    readPin();
+  });
+}
+
+// 每 2 秒对一次账：置顶被系统抹掉时按钮会自动变灰，不用等用户去点
+function startPinWatch(){
+  if (pinPollTimer) return;
+  pinPollTimer = setInterval(function(){
+    if (pinBusy) return;
+    if (Date.now() - pinLastClick < 2500) return;   // 刚点过，别用旧状态覆盖
+    if (!API_OK) return;
+    apiCall('/pin', { method: 'GET' }, 3000).then(function(r){
+      if (!r || !r.ok) return;
+      // 期望置顶却掉了 = 失效，如实画成灰，不要把「想置顶」显示成「已置顶」
+      pinWanted = !!r.pinned;
+      paintPin(!!r.pinned, true);
+    }).catch(function(){});
+  }, 2000);
+}
 
 /* ============================================================
    启动
@@ -1355,8 +1471,11 @@ try {
   if (IS_FILE_MODE){
     loadManifest();
     startWatch();
+    startPinWatch();
+    readPin();
   } else {
     showWelcome(null);
+    paintPin(false, false);
   }
 } catch (e) {
   document.title = '浮窗';

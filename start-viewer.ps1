@@ -108,10 +108,10 @@ $ffCandidates = @(
   "$env:LOCALAPPDATA\D5 Render\framework\ffmpeg.exe",
   "$env:ProgramFiles\D5 Render\framework\ffmpeg.exe"
 )
+
 # 最后一招：PATH 里的 ffmpeg（用户自己装过的话）
 $onPath = Get-Command ffmpeg.exe -ErrorAction SilentlyContinue
 if ($onPath) { $ffCandidates += $onPath.Source }
-
 foreach ($c in $ffCandidates) {
   $hit = Get-ChildItem -Path $c -ErrorAction SilentlyContinue | Select-Object -First 1
   if ($hit) {
@@ -224,13 +224,37 @@ if ($Worker) {
     if ($rel.StartsWith($Folder)) { $rel = $rel.Substring($Folder.Length).TrimStart('\') }
     $rel = $rel -replace '\\','/'
 
-    # 只转 H.265/HEVC；其它格式浏览器本来就能播
+    # 判断要不要转码。原则：只有「浏览器确定能播」的才跳过，其余一律转。
+    #
+    # 原来这里写的是「只转 H.265 / HEVC」，反过来了 —— 它假设非 HEVC 的都能播，
+    # 而实际上 Edge 只原生支持 H.264（以及部分 VP8/VP9/AV1），
+    # mpeg4/mp4v/msmpeg4/divx/wmv 这些它根本解不出来，画面全黑、连声音都没有。
+    # 用户拿 Enscape 导出的 mp4（mpeg4 Simple Profile）正是这一类，
+    # 结果被判断成"能播"直接跳过 → 永远不转码 → 永远黑屏。
+    # 现在改成白名单：认不出的编码一律当成需要转。
     $prevE2 = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     $probe = & $ffmpeg -hide_banner -i $f.FullName 2>&1 | Out-String
     $ErrorActionPreference = $prevE2
-    $isHevc = ($probe -match 'Video:\s*hevc') -or ($probe -match 'hvc1|hev1')
-    if (-not $isHevc) {
+
+    # 取出视频流那一行里的编码名，例如 "Video: h264 (High)" / "Video: mpeg4 (Simple Profile)"
+    $vcodec = ''
+    if ($probe -match 'Video:\s*([A-Za-z0-9_]+)') { $vcodec = $Matches[1].ToLower() }
+    # 容器里常见的四字符码也算进来（hvc1/hev1 是 HEVC，avc1 是 H.264）
+    $tagHint = ''
+    if ($probe -match '\b(avc1|hvc1|hev1|mp4v|divx|dx50|xvid|wmv3|vp08|vp09|av01)\b') {
+      $tagHint = $Matches[1].ToLower()
+    }
+
+    # 浏览器能直接播的编码白名单
+    $browserOk = @('h264', 'vp8', 'vp9', 'av1', 'theora')
+    $canPlay = $false
+    if ($browserOk -contains $vcodec) { $canPlay = $true }
+    elseif ($tagHint -eq 'avc1' -and $vcodec -eq '') { $canPlay = $true }
+    elseif ($tagHint -in @('vp08','vp09','av01') -and $vcodec -eq '') { $canPlay = $true }
+
+    if ($canPlay) {
+      # 本来就能播，不用转，也不用占缓存
       $st['items'].Remove($rel)
       Save-Status $st
       continue
@@ -253,10 +277,14 @@ if ($Worker) {
     if ($hwEnc) {
       $prevE3 = $ErrorActionPreference
       $ErrorActionPreference = 'Continue'
+      # -cq 是「恒定质量」，不封顶码率。4K 源用它转出来能有几百 MB
+      # （实测一段 30 秒 4K 的 Enscape 演示转出 281 MB），
+      # 缓存目录很快被撑爆。所以配合 -maxrate/-bufsize 加个上限。
+      # 2160p 给 12M，够清楚又不失控。
       switch ($hwEnc) {
-        'nvenc' { $null = & $ffmpeg -hide_banner -loglevel error -y -i $f.FullName -c:v h264_nvenc -preset p4 -cq 26 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart $out 2>&1 }
-        'qsv'   { $null = & $ffmpeg -hide_banner -loglevel error -y -i $f.FullName -c:v h264_qsv -global_quality 26 -pix_fmt nv12 -c:a aac -b:a 96k -movflags +faststart $out 2>&1 }
-        'amf'   { $null = & $ffmpeg -hide_banner -loglevel error -y -i $f.FullName -c:v h264_amf -quality balanced -qp_i 24 -qp_p 26 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart $out 2>&1 }
+        'nvenc' { $null = & $ffmpeg -hide_banner -loglevel error -y -i $f.FullName -c:v h264_nvenc -preset p4 -cq 26 -maxrate 12M -bufsize 24M -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart $out 2>&1 }
+        'qsv'   { $null = & $ffmpeg -hide_banner -loglevel error -y -i $f.FullName -c:v h264_qsv -global_quality 26 -maxrate 12M -bufsize 24M -pix_fmt nv12 -c:a aac -b:a 96k -movflags +faststart $out 2>&1 }
+        'amf'   { $null = & $ffmpeg -hide_banner -loglevel error -y -i $f.FullName -c:v h264_amf -quality balanced -qp_i 24 -qp_p 26 -maxrate 12M -bufsize 24M -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart $out 2>&1 }
       }
       $ErrorActionPreference = $prevE3
       if ((Test-Path -LiteralPath $out) -and ((Get-Item -LiteralPath $out).Length -gt 1024)) { $ok = $true }
@@ -267,7 +295,7 @@ if ($Worker) {
       $prevE4 = $ErrorActionPreference
       $ErrorActionPreference = 'Continue'
       $null = & $ffmpeg -hide_banner -loglevel error -y -i $f.FullName `
-        -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p `
+        -c:v libx264 -preset veryfast -crf 23 -maxrate 12M -bufsize 24M -pix_fmt yuv420p `
         -c:a aac -b:a 96k -movflags +faststart $out 2>&1
       $ErrorActionPreference = $prevE4
       $ok = (Test-Path -LiteralPath $out) -and ((Get-Item -LiteralPath $out).Length -gt 1024)
@@ -515,7 +543,11 @@ public class KanPin {
   }
 }
 '@
--ErrorAction SilentlyContinue
+  # 注意：「-ErrorAction SilentlyContinue」绝对不能单独写一行。
+  # 写成独立语句时 PowerShell 会去执行名为「-ErrorAction」的命令 →
+  # CommandNotFoundException，而本脚本第 26 行是 $ErrorActionPreference='Stop'，
+  # 该异常会直接终止整个脚本 —— 下面的 Pin 调用一次都执行不到，
+  # 表现就是「窗口起来了，但从来没置顶」。这行原先就是这么写的，是置顶失效的根因。
   $hwnd = [IntPtr]::Zero
   for ($i = 0; $i -lt 60; $i++) {
     Start-Sleep -Milliseconds 250
@@ -547,6 +579,30 @@ public class KanPin {
     [void][KanPin]::Pin($hwnd)
     Start-Sleep -Milliseconds 150
     $pinned = [KanPin]::IsTopmost($hwnd)
+  }
+
+  # 守护交给 serve.ps1（见那边的 KPPin）：它与窗口同生命周期、能响应页面的置顶开关，
+  # 而且知道用户是否手动取消了置顶。
+  #
+  # 这里只在「本机服务没起来」时才拉起独立守护兜底。
+  # 为什么不能无条件拉：独立守护只会补 Pin、不知道用户意图，
+  # 用户点「取消置顶」后会被它 1 秒内补回来，表现就是「取消不掉」。
+  if ($ApiPort -le 0) {
+    try {
+      $guard = Join-Path $ToolDir '守护置顶.ps1'
+      if (Test-Path -LiteralPath $guard) {
+        $gArgs = @(
+          '-NoProfile', '-ExecutionPolicy', 'Bypass',
+          '-WindowStyle', 'Hidden',
+          '-File', ('"' + $guard + '"'),
+          '-TitleMatch', ('"' + '浮窗 · ' + (Split-Path -Leaf $Folder) + '"')
+        )
+        if ($hwnd -ne [IntPtr]::Zero) {
+          $gArgs += @('-Handle', ('0x' + $hwnd.ToInt64().ToString('X')))
+        }
+        Start-Process -FilePath 'powershell.exe' -ArgumentList $gArgs -WindowStyle Hidden | Out-Null
+      }
+    } catch { }
   }
 
   $imgN = @($items | Where-Object { $_.kind -eq 'img' }).Count

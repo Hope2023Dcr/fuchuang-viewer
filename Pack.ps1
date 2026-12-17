@@ -42,11 +42,16 @@ try {
   New-Item -ItemType Directory -Path $root -Force | Out-Null
 
   # 要带的文件（白名单，避免把旧版/临时文件打进去）
+  # 注意：不要放 浮窗.ps1 —— 那是早期重复副本，文件头已标记「已废弃」且只做转发，
+  # 它和 start-viewer.ps1 内容重叠，混在一起会让人改错文件。
+  # 也不要放 选目录-现在停在项目集合层.png —— 那张截图里有客户店名，不能随包外发。
+  # 守护置顶.ps1 必须带：置顶失效时的兜底靠它，漏了在新机上就补不回来。
   $include = @(
     '浮窗.bat', '安装右键菜单.bat', '卸载右键菜单.bat',
-    'start-viewer.ps1', '浮窗.ps1', 'serve.ps1', 'viewer.html', 'Install-Shell.ps1',
-    '守护置顶.ps1', 'Pack.ps1', 'icon.ico',
-    'README.md', '换机说明.md', 'screenshot.jpg', 'screenshot-transcoding.png', 'proof-hevc.png', '打包换机包.bat'
+    'start-viewer.ps1', 'serve.ps1', '守护置顶.ps1', 'viewer.html', 'Install-Shell.ps1',
+    'icon.ico', 'icon-256.png',
+    'README.md', '换机说明.md', '修复说明-换文件夹与转码.md',
+    'screenshot.jpg', 'screenshot-transcoding.png', 'proof-hevc.png', '打包换机包.bat'
   )
   $copied = 0
   foreach ($n in $include) {
