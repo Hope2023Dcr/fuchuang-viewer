@@ -59,6 +59,52 @@ function Get-CachePath($f) {
   Join-Path $CacheDir ($key + '.mp4')
 }
 
+# 探测视频编码，判断浏览器能不能直接播。
+#
+# 为什么需要它：原来 manifest 只看「缓存文件在不在」，
+# 根本没问过视频本身是什么编码。结果 h264 视频（本来就能播）
+# 只要有 ffmpeg 就被标成 pending → 页面永远显示「正在转码」→ 干等。
+# worker 里虽然有白名单判断，但那是它自己进程内的事，从不回写给 manifest。
+#
+# 这里做同样的白名单判断，并在进程内缓存结果（按 路径+大小+时间 做键），
+# 避免 page 每 2 秒轮询 /state 时反复调 ffmpeg 拖慢响应。
+$script:codecCache = @{}
+
+function Test-BrowserPlayable($f) {
+  $key = "{0}|{1}|{2}" -f $f.FullName, $f.Length, $f.LastWriteTimeUtc.Ticks
+  if ($script:codecCache.ContainsKey($key)) { return $script:codecCache[$key] }
+
+  $canPlay = $false
+  if ($Ffmpeg) {
+    $prevE = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+      $probe = & $Ffmpeg -hide_banner -i $f.FullName 2>&1 | Out-String
+    } catch {
+      $probe = ''
+    } finally {
+      $ErrorActionPreference = $prevE
+    }
+
+    $vcodec = ''
+    if ($probe -match 'Video:\s*([A-Za-z0-9_]+)') { $vcodec = $Matches[1].ToLower() }
+    $tagHint = ''
+    if ($probe -match '\b(avc1|hvc1|hev1|mp4v|divx|dx50|xvid|wmv3|vp08|vp09|av01)\b') {
+      $tagHint = $Matches[1].ToLower()
+    }
+
+    # 浏览器能直接播的编码白名单（与 start-viewer.ps1 的 worker 保持一致）
+    $browserOk = @('h264', 'vp8', 'vp9', 'av1', 'theora')
+    if ($browserOk -contains $vcodec) { $canPlay = $true }
+    elseif ($tagHint -eq 'avc1' -and $vcodec -eq '') { $canPlay = $true }
+    elseif ($tagHint -in @('vp08','vp09','av01') -and $vcodec -eq '') { $canPlay = $true }
+    # 探不出编码时保守处理：当作不能播，让它去转码（宁可多转一次，别看黑屏）
+  }
+
+  $script:codecCache[$key] = $canPlay
+  return $canPlay
+}
+
 function RelOf($full) {
   $r = $full
   if ($r.StartsWith($Folder)) { $r = $r.Substring($Folder.Length).TrimStart('\') }
@@ -75,10 +121,22 @@ function Build-Manifest {
     $playPath = $f.FullName
     $isConverted = $false
     $isPending = $false
+    $isPlayable = $false
     if ($kind -eq 'vid' -and $Ffmpeg) {
       $cp = Get-CachePath $f
-      if (Test-Path -LiteralPath $cp) { $playPath = $cp; $isConverted = $true }
-      else { $isPending = $true; $pending++ }
+      if (Test-Path -LiteralPath $cp) {
+        # 有缓存 → 播缓存
+        $playPath = $cp; $isConverted = $true; $isPlayable = $true
+      } else {
+        # 没缓存：先问这个编码浏览器能不能直接播。
+        # 能播就直接播原文件 —— 不要标 pending，
+        # 否则页面会一直显示「正在转码」而根本没有谁去转（h264 就是这种）。
+        if (Test-BrowserPlayable $f) {
+          $playPath = $f.FullName; $isPlayable = $true
+        } else {
+          $isPending = $true; $pending++
+        }
+      }
     }
     [void]$items.Add([ordered]@{
       name = $f.Name
@@ -88,6 +146,7 @@ function Build-Manifest {
       url  = ([System.Uri]::new($playPath)).AbsoluteUri
       converted    = $isConverted
       pending      = $isPending
+      playable     = $isPlayable
       # 没有 ffmpeg 时转不了，页面要如实告诉用户，而不是干等
       needsConvert = ($kind -eq 'vid' -and -not $Ffmpeg)
     })

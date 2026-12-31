@@ -73,6 +73,16 @@
     padding:2px 8px;border-radius:5px;background:rgba(255,255,255,.055);white-space:nowrap;
     min-width:46px;text-align:center;
   }
+  /* 当前旋转角度：点一下复位到 0°。有旋转时高亮，一眼看出「方向被改过」 */
+  #rotVal{
+    flex:0 0 auto;min-width:38px;height:24px;padding:0 6px;border-radius:6px;
+    background:rgba(255,255,255,.055);color:var(--dim2);
+    font-size:11px;font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap;
+    transition:background .13s,color .13s;
+  }
+  #rotVal:hover{background:rgba(255,255,255,.13);color:var(--fg)}
+  #rotVal.on{background:rgba(77,163,255,.18);color:var(--acc)}
+  #rotVal.on:hover{background:rgba(77,163,255,.27)}
   .tbtn{
     flex:0 0 auto;width:28px;height:28px;border-radius:6px;
     display:flex;align-items:center;justify-content:center;
@@ -134,7 +144,16 @@
   }
   #vctrl.on{display:block}
   #vctrl.show{opacity:1}
-  #vbar{position:relative;height:14px;display:flex;align-items:center;cursor:pointer;margin-bottom:4px}
+  /* 热区加高到 50px：细线视觉不变，但上下各多 18px 可点范围，不用再精确瞄准 */
+  #vbar{position:relative;height:50px;display:flex;align-items:center;cursor:pointer;margin-bottom:2px}
+  #vseekTip{
+    /* 相对细线（vbar 中线）定位，热区加高后浮标仍紧贴进度条 */
+    position:absolute;bottom:calc(50% + 10px);left:0;transform:translateX(-50%);
+    padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.86);color:#fff;
+    font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap;
+    pointer-events:none;opacity:0;transition:opacity .1s;
+  }
+  #vbar.dragging #vseekTip{opacity:1}
   #vtrack{position:relative;flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.2)}
   #vbuf{position:absolute;left:0;top:0;bottom:0;background:rgba(255,255,255,.22);border-radius:2px;width:0}
   #vfill{position:absolute;left:0;top:0;bottom:0;background:var(--acc);border-radius:2px;width:0}
@@ -192,6 +211,7 @@
     .cell{width:52px;height:52px}
     .tbtn{width:25px;height:25px}
     #zoom{font-size:10.5px;min-width:40px}
+    #rotVal{font-size:10px;min-width:34px;height:22px}
     #count{font-size:10.5px}
     #film{gap:5px;padding:0 8px}
     .cell .badge{font-size:9px;padding:0 4px}
@@ -207,6 +227,7 @@
   @media (max-width:430px){
     #count{display:none}
     #zoom{display:none}
+    #rotVal{display:none}
   }
 </style>
 </head>
@@ -227,6 +248,7 @@
 
   <div class="w-keys">
     <div><kbd>←</kbd><kbd>→</kbd><span>上一个 / 下一个</span></div>
+    <div><kbd>Shift</kbd>+<kbd>←</kbd><kbd>→</kbd><span>视频快退 / 快进 5 秒</span></div>
     <div><kbd>滚轮</kbd><span>以光标为中心放大</span></div>
     <div><kbd>空格</kbd><span>视频播放 / 暂停</span></div>
     <div><kbd>拖动</kbd><span>放大后平移</span></div>
@@ -234,6 +256,8 @@
     <div><kbd>F</kbd><span>全屏</span></div>
     <div><kbd>1</kbd><span>适应窗口</span></div>
     <div><kbd>0</kbd><span>原始比例</span></div>
+    <div><kbd>Q</kbd><kbd>E</kbd><span>画面左转 / 右转 90°</span></div>
+    <div><kbd>Backspace</kbd><span>方向复位 0°</span></div>
     <div><kbd>↑</kbd><kbd>↓</kbd><span>也能切换</span></div>
     <div><kbd>Home</kbd><kbd>End</kbd><span>第一 / 最后</span></div>
     <div><kbd>Ctrl</kbd>+<kbd>V</kbd><span>粘贴图片/视频进来</span></div>
@@ -260,6 +284,13 @@
     </button>
     <div id="count">0 / 0</div>
     <div id="zoom">100%</div>
+    <button class="tbtn" data-act="rotL" title="向左旋转 90° (Q)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="transform:scaleX(-1)"><path d="M21 12a9 9 0 1 1-3-6.7M21 3v6h-6"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg>
+    </button>
+    <button class="tbtn" data-act="rotR" title="向右旋转 90° (E)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7M21 3v6h-6"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg>
+    </button>
+    <button id="rotVal" type="button" data-act="rotReset" title="点击复位方向 (Backspace)">0°</button>
     <button class="tbtn" data-act="fit" title="适应窗口 (1)">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
     </button>
@@ -286,12 +317,13 @@
     <div id="hint"></div>
 
     <div id="vctrl">
-      <div id="vbar">
+      <div id="vbar" title="点击或拖动调整进度　Shift+←/→ 快退/快进 5 秒">
         <div id="vtrack">
           <div id="vbuf"></div>
           <div id="vfill"></div>
           <div id="vknob"></div>
         </div>
+        <div id="vseekTip"></div>
       </div>
       <div id="vrow">
         <button id="vplay" title="播放 / 暂停 (空格)">
@@ -345,6 +377,7 @@ var S = {
   idx: -1,
   mode: 'fit',
   scale: 1, tx: 0, ty: 0,
+  rot: 0,                 // 画面旋转角度，只取 0 / 90 / 180 / 270；跨素材保留，方便整批方向一致的素材
   natW: 0, natH: 0,
   loop: false,
   rate: 1,
@@ -362,8 +395,10 @@ var elWelcome = $('welcome'), elApp = $('app'), elStage = $('stage');
 var elImg = $('img'), elVid = $('vid');
 var elName = $('name'), elPath = $('path'), elCount = $('count'), elZoom = $('zoom');
 var elFilm = $('film'), elHint = $('hint'), elPinBtn = $('pinBtn'), elPinTxt = $('pinTxt');
+var elRotVal = $('rotVal');
 var elUnsup = $('unsup'), elUnsupTxt = $('unsupTxt'), elUnsupBig = $('unsupBig');
 var elVCtrl = $('vctrl'), elVBar = $('vbar'), elVTrack = $('vtrack');
+var elVSeekTip = $('vseekTip');
 var elVFill = $('vfill'), elVBuf = $('vbuf'), elVKnob = $('vknob');
 var elVTime = $('vtime'), elVPlay = $('vplay'), elVPlayIcon = $('vplayIcon');
 var elVMute = $('vmute'), elVRate = $('vrate'), elVLoop = $('vloop');
@@ -1110,13 +1145,14 @@ function showImage(it){
 }
 
 function showVideo(it){
-  // 还在后台转码：先给个明确提示，不要拿 HEVC 原文件去解（会黑屏）
+  // 还在后台转码：先给个明确提示，不要拿浏览器解不了的原文件去解（会黑屏）
   if (it.pending){
     elZoom.textContent = '—';
     elUnsupBig.textContent = '正在转码，稍等就好';
     elUnsupTxt.innerHTML =
       '<div style="color:#8a929e;font-size:12.5px;line-height:1.75">' +
-      '这是 H.265（HEVC）视频，浏览器自己解不了，启动器已经在后台转成能播的格式。<br>' +
+      '这个视频的编码浏览器自己解不了（常见是 H.265 / HEVC，也可能是专业格式），' +
+      '启动器已经在后台转成能播的格式。<br>' +
       '转好会<b style="color:#c9ced6">自动出现</b>，不用重新打开，也<b style="color:#c9ced6">可以先看别的照片</b>。</div>' +
       '<div style="color:#5f6772;font-size:12px;margin-top:14px">' + escapeHtml(it.name) + '</div>';
     elUnsup.classList.add('on');
@@ -1158,9 +1194,9 @@ function showVideo(it){
         '<span style="color:#8a929e;font-size:12px">原文件：' + escapeHtml(it2.name) + '</span>';
     } else if (it2.needsConvert){
       elUnsupTxt.innerHTML =
-        '这个视频是 <b style="color:#e9ecf1">H.265 / HEVC</b>，本机没有对应解码器，浏览器解不了。<br><br>' +
+        '这个视频的编码浏览器解不了（常见是 <b style="color:#e9ecf1">H.265 / HEVC</b>，也可能是专业格式）。<br><br>' +
         '用「浮窗」启动器打开时会自动转码，转一次以后就能直接播。<br>' +
-        '<span style="color:#8a929e;font-size:12px">或者装一次微软的 HEVC 视频扩展也能解决。</span>';
+        '<span style="color:#8a929e;font-size:12px">或者装一次微软的 HEVC 视频扩展也能解决一部分。</span>';
     } else {
       elUnsupTxt.innerHTML = '这个视频浏览器解不了码（可能是 H.265 / HEVC 或专业格式）。';
     }
@@ -1180,7 +1216,7 @@ function curEl(){ return elVid.classList.contains('on') ? elVid : (elImg.classLi
 function apply(){
   var el = curEl();
   if (!el) return;
-  el.style.transform = 'translate(-50%,-50%) translate(' + S.tx + 'px,' + S.ty + 'px) scale(' + S.scale + ')';
+  el.style.transform = 'translate(-50%,-50%) translate(' + S.tx + 'px,' + S.ty + 'px) scale(' + S.scale + ') rotate(' + S.rot + 'deg)';
   elZoom.textContent = Math.round(S.scale * 100) + '%';
 }
 
@@ -1189,11 +1225,39 @@ function fitScale(){
   var pad = 18;
   var sw = Math.max(40, elStage.clientWidth - pad);
   var sh = Math.max(40, elStage.clientHeight - pad);
-  return Math.min(sw / S.natW, sh / S.natH, 1);
+  // 转 90°/270° 时宽高对调，否则竖图转完会伸出舞台
+  var w = S.natW, h = S.natH;
+  if (S.rot === 90 || S.rot === 270) { var t = w; w = h; h = t; }
+  return Math.min(sw / w, sh / h, 1);
 }
 
 function fitNow(){ S.mode = 'fit'; S.scale = fitScale(); S.tx = 0; S.ty = 0; apply(); }
 function actualSize(){ S.mode = 'manual'; S.scale = 1; S.tx = 0; S.ty = 0; apply(); }
+
+/* ---- 旋转 ----
+   角度跨素材保留：现场素材常常整批方向一致，转一次就能一路看下去。
+   fit 模式下转完自动重新适应窗口，保证整张仍在视野内；
+   manual 模式（放大看过）保留现有缩放和平移，不抢走用户的视角。 */
+function paintRot(){
+  if (!elRotVal) return;
+  elRotVal.textContent = S.rot + '°';
+  elRotVal.classList.toggle('on', S.rot !== 0);
+  elRotVal.title = S.rot ? ('当前方向 ' + S.rot + '°，点击复位到 0° (Backspace)') : '当前方向 0°';
+}
+function rotateBy(delta){
+  if (!curEl()){ hint('先打开一张图片或视频', 1800); return; }
+  S.rot = ((S.rot + delta) % 360 + 360) % 360;
+  if (S.mode === 'fit') fitNow(); else apply();
+  paintRot();
+  hint('已' + (delta > 0 ? '向右' : '向左') + '旋转 90°　当前 ' + S.rot + '°', 1600);
+}
+function resetRot(){
+  if (!S.rot) return;
+  S.rot = 0;
+  if (S.mode === 'fit') fitNow(); else apply();
+  paintRot();
+  hint('方向已复位到 0°', 1500);
+}
 
 function zoomAt(cx, cy, factor){
   if (!curEl()) return;
@@ -1290,10 +1354,34 @@ function seekFromEvent(e){
   elVid.currentTime = pct * d;
   elVFill.style.width = (pct * 100) + '%';
   elVKnob.style.left = (pct * 100) + '%';
+  // 拖动时把目标时间在滑块上方浮出来，快速定位时不用盯着角落里的小字
+  if (elVSeekTip){
+    elVSeekTip.style.left = (pct * 100) + '%';
+    elVSeekTip.textContent = fmtTime(pct * d);
+  }
 }
-elVBar.addEventListener('mousedown', function(e){ seeking = true; seekFromEvent(e); e.preventDefault(); });
+elVBar.addEventListener('mousedown', function(e){
+  seeking = true;
+  elVCtrl.classList.add('show');
+  elVBar.classList.add('dragging');
+  seekFromEvent(e);
+  e.preventDefault();
+});
 window.addEventListener('mousemove', function(e){ if (seeking) seekFromEvent(e); });
-window.addEventListener('mouseup', function(){ seeking = false; });
+window.addEventListener('mouseup', function(){
+  if (!seeking) return;
+  seeking = false;
+  elVBar.classList.remove('dragging');
+});
+
+/* 键盘快进 / 快退：不占用 ←→（那是切换素材），改用 Shift+←/→ */
+function seekBy(sec){
+  var d = elVid.duration;
+  if (!isFinite(d) || d <= 0) return;
+  elVid.currentTime = clamp(elVid.currentTime + sec, 0, d);
+  updateProgress();
+  elVCtrl.classList.add('show');
+}
 
 function toggleMute(){
   elVid.muted = !elVid.muted;
@@ -1335,8 +1423,16 @@ document.addEventListener('keydown', function(e){
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   var k = e.key;
 
-  if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown'){ go(S.idx + 1); e.preventDefault(); return; }
-  if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp'){ go(S.idx - 1); e.preventDefault(); return; }
+  if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown'){
+    if (e.shiftKey && k === 'ArrowRight' && elVid.classList.contains('on')) seekBy(5);
+    else go(S.idx + 1);
+    e.preventDefault(); return;
+  }
+  if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp'){
+    if (e.shiftKey && k === 'ArrowLeft' && elVid.classList.contains('on')) seekBy(-5);
+    else go(S.idx - 1);
+    e.preventDefault(); return;
+  }
 
   switch (k){
     case ' ': togglePlay(); e.preventDefault(); break;
@@ -1354,6 +1450,9 @@ document.addEventListener('keydown', function(e){
       break;
     case '1': fitNow(); break;
     case '0': actualSize(); break;
+    case 'q': case 'Q': rotateBy(-90); break;
+    case 'e': case 'E': rotateBy(90); break;
+    case 'Backspace': resetRot(); e.preventDefault(); break;
     case '+': case '=':
       zoomAt(elStage.getBoundingClientRect().left + elStage.clientWidth/2,
              elStage.getBoundingClientRect().top + elStage.clientHeight/2, 1.25);
@@ -1390,6 +1489,9 @@ document.getElementById('top').addEventListener('click', function(e){
   var a = b.dataset.act;
   if (a === 'prev') go(S.idx - 1);
   else if (a === 'next') go(S.idx + 1);
+  else if (a === 'rotL') rotateBy(-90);
+  else if (a === 'rotR') rotateBy(90);
+  else if (a === 'rotReset') resetRot();
   else if (a === 'fit') fitNow();
   else if (a === 'full') toggleFull();
   else if (a === 'reopen') switchFolder();
@@ -1468,6 +1570,7 @@ function startPinWatch(){
    启动
    ============================================================ */
 try {
+  paintRot();
   if (IS_FILE_MODE){
     loadManifest();
     startWatch();
@@ -1482,7 +1585,7 @@ try {
   showWelcome('页面初始化出错：' + (e && e.message ? e.message : '未知'));
 }
 
-window.__viewer = { state:S, go:go, fit:fitNow, zoomAt:zoomAt, start:start, version:'1.1' };
+window.__viewer = { state:S, go:go, fit:fitNow, zoomAt:zoomAt, rotateBy:rotateBy, resetRot:resetRot, seekBy:seekBy, start:start, version:'1.3' };
 
 })();
 </script>

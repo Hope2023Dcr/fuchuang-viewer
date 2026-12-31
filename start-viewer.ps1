@@ -145,7 +145,31 @@ if ($ffmpeg) {
     if (Test-Path -LiteralPath $cached) {
       $converted[$f.FullName] = $cached
     } else {
-      [void]$pendingList.Add($f)
+      # 没有缓存时，先问这个编码浏览器能不能直接播 —— h264 这类本来就能播的
+      # 不该进待转队列：进了就会白拉起一个 worker，页面还会一直显示「正在转码」。
+      $prevE = $ErrorActionPreference
+      $ErrorActionPreference = 'Continue'
+      try {
+        $probe = & $ffmpeg -hide_banner -i $f.FullName 2>&1 | Out-String
+      } catch { $probe = '' } finally { $ErrorActionPreference = $prevE }
+
+      $vcodec = ''
+      if ($probe -match 'Video:\s*([A-Za-z0-9_]+)') { $vcodec = $Matches[1].ToLower() }
+      $tagHint = ''
+      if ($probe -match '\b(avc1|hvc1|hev1|mp4v|divx|dx50|xvid|wmv3|vp08|vp09|av01)\b') {
+        $tagHint = $Matches[1].ToLower()
+      }
+      $browserOk = @('h264', 'vp8', 'vp9', 'av1', 'theora')
+      $canPlay = ($browserOk -contains $vcodec) -or
+                 ($tagHint -eq 'avc1' -and $vcodec -eq '') -or
+                 ($tagHint -in @('vp08','vp09','av01') -and $vcodec -eq '')
+
+      if ($canPlay) {
+        # 直接播原文件，不进待转队列，也不占缓存
+        $converted[$f.FullName] = $f.FullName
+      } else {
+        [void]$pendingList.Add($f)
+      }
     }
   }
   $pendingCount = $pendingList.Count
@@ -620,6 +644,7 @@ public class KanPin {
   Write-Host "  空格 播放/暂停　←→ 切换　滚轮 放大　拖拽 平移　双击 100%" -ForegroundColor DarkGray
   Write-Host "  Ctrl+V 粘贴文件进来　Delete 删当前文件（进回收站）　Esc 暂停并最小化" -ForegroundColor DarkGray
   Write-Host "  F 全屏　1 适应窗口　0 原始比例　R 重扫文件夹" -ForegroundColor DarkGray
+  Write-Host "  Q 左转90°　E 右转90°　Backspace 方向复位（方向会保留到下一张）" -ForegroundColor DarkGray
   Write-Host ""
 } else {
   Write-Host ""
